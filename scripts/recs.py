@@ -21,7 +21,7 @@ from _common import EXAMPLES, RATINGS, RECS, out
 RATING_VALUES = ("love", "like", "no", "knew_like", "knew_no")
 POSITIVE = {"love", "like", "knew_like"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
-LINK_KEYS = {"youtube_id", "youtube_title", "youtube_length", "bandcamp", "discogs", "url", "url_label"}
+LINK_KEYS = {"youtube_id", "youtube_title", "youtube_length", "youtube_skip", "bandcamp", "discogs", "url", "url_label"}
 
 
 def validate(d):

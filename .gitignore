@@ -1,0 +1,7 @@
+# Your personal data: recommendation lists, ratings, taste profile, caches.
+/data/
+
+__pycache__/
+*.pyc
+.DS_Store
+.claude/settings.local.json

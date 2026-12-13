@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from mixesdb import page_meta, parse_tracklist  # noqa: E402
-from nts import Seed, artist_matches, build_report, key, neighbours, title_matches  # noqa: E402
+from tracklists import Seed, artist_matches, build_report, key, neighbours, title_matches  # noqa: E402
 
 
 def t(artist, title):

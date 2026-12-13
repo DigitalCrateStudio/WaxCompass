@@ -12,7 +12,7 @@ A music recommendation method run by Claude Code: research a seed the user loves
 
 - `.claude/skills/dig/` — the research method (`SKILL.md`, `prongs.md`, `sources.md`, `schema.md`).
 - `.claude/skills/dig-feedback/` — turning ratings into a taste profile and a next round.
-- `scripts/` — source tools, standard-library Python 3.9+, each prints JSON: `nts.py`, `mixesdb.py`, `bandcamp_fans.py`, `discogs.py`, `resolve_youtube.py`, `recs.py`. Shared helpers in `_common.py`.
+- `scripts/` — source tools, standard-library Python 3.9+, each prints JSON: `nts.py`, `mixesdb.py`, `bandcamp_fans.py`, `discogs.py`, `resolve_youtube.py`, `recs.py`. Shared helpers in `_common.py` and `tracklists.py`.
 - `app/` — the listening page (`python3 app/server.py`, http://127.0.0.1:8791).
 - `examples/recs/` — two complete example lists, shown in the page when the user has none.
 - `data/` — the user's own data, git-ignored: `recs/`, `feedback/ratings.json`, `taste-profile.md`, `research/`, `cache/`. Can be relocated with `WAXCOMPASS_HOME`.

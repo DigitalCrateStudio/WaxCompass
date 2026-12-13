@@ -9,7 +9,7 @@ How it works: MixesDB is a MediaWiki site. Full-text search
 (`api.php?action=query&list=search`) finds pages mentioning the seed; their
 wikitext is fetched in batches and the "== Tracklist ==" section is parsed
 (lines like "# [12] Artist - Title [Label]" or "[12] Artist - Title" inside
-<list>). Matching, windows and tallying are shared with scripts/nts.py.
+<list>). Matching, windows and tallying are shared through scripts/tracklists.py.
 
 Example:
   python3 scripts/mixesdb.py neighbours --artist "Mr. YT" --alias "Missing Project" --max-pages 60
@@ -19,7 +19,7 @@ import sys
 import urllib.parse
 
 from _common import fetch_json, log, out
-from nts import build_report, make_parser, make_seed, parse_args
+from tracklists import build_report, make_parser, make_seed, parse_args
 
 API = "https://www.mixesdb.com/w/api.php"
 SITE = "https://www.mixesdb.com/w/"

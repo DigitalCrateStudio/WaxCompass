@@ -6,7 +6,8 @@ for the item's "play" query (or "artist title") and store the first result's
 video id, title and length. It prints each match: read the titles afterwards,
 because roughly one first result in eight is wrong (another track, a trailer, a
 live version). Fix those by giving the item a more specific "play" query and
-rerunning with --only ID, or clear them with --clear ID.
+rerunning with --only ID, or clear them with --clear ID. A cleared item is marked
+with links.youtube_skip so later runs leave it alone (--only ID undoes that).
 
 Run:  python3 scripts/resolve_youtube.py [SEED ...] [--force] [--only ID ...] [--clear ID ...]
 """
@@ -68,12 +69,14 @@ def main():
             if it["id"] in a.clear:
                 for k in KEYS:
                     links.pop(k, None)
+                links["youtube_skip"] = True
                 changed += 1
                 continue
             if a.only and it["id"] not in a.only:
                 continue
-            if links.get("youtube_id") and not (a.force or a.only):
+            if (links.get("youtube_id") or links.get("youtube_skip")) and not (a.force or a.only):
                 continue
+            links.pop("youtube_skip", None)
             q = it.get("play") or f'{it["artist"]} {it["title"]}'
             r = None
             for attempt in range(2):
