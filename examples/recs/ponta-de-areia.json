@@ -1,0 +1,820 @@
+{
+ "seed": {
+  "name": "Ponta de Areia",
+  "description": "Example seed: \"Ponta de Areia\" by Wayne Shorter featuring Milton Nascimento (Native Dancer, 1975), for a listener who loves the high wordless voice, the simple lilting melody, the bittersweet sunlit feeling and the warm 1970s texture, and not the jazz. Researched December 2026."
+ },
+ "tiers": [
+  {
+   "id": "song",
+   "name": "The same song, other versions",
+   "description": "The quickest test of which qualities matter most to you."
+  },
+  {
+   "id": "circle",
+   "name": "Milton's circle in Minas Gerais",
+   "description": "Deeper cuts chosen against your four qualities. The famous albums are left out."
+  },
+  {
+   "id": "curators",
+   "name": "What people with your taste play beside it",
+   "description": "Non-jazz tracks that radio hosts placed next to the song."
+  },
+  {
+   "id": "feeling",
+   "name": "Same feeling, other traditions",
+   "description": "Matched on the voice, the lilt, the feeling and the texture, from any country."
+  },
+  {
+   "id": "built",
+   "name": "Built the same way",
+   "description": "Matched on mechanics: a five-note childlike melody, an unusual swaying meter, children's or wordless voices."
+  },
+  {
+   "id": "longshot",
+   "name": "Long shots",
+   "description": "Looser matches. Useful for telling me where the edges are."
+  }
+ ],
+ "items": [
+  {
+   "id": "minas-version",
+   "tier": "song",
+   "artist": "Milton Nascimento",
+   "title": "Ponta de Areia (his own version)",
+   "release": "Minas, 1975, EMI-Odeon",
+   "why": "Slower, and opened by a children's choir singing the melody without words, with bells imitating the train.",
+   "evidence": [
+    "Scene graph",
+    "Mechanics",
+    "Curators"
+   ],
+   "play": "Milton Nascimento Ponta de Areia Minas 1975",
+   "links": {
+    "youtube_id": "ESEX-4H53X8",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "ultimo-trem",
+   "tier": "song",
+   "artist": "Milton Nascimento",
+   "title": "Último Trem (ballet score, with two versions of Ponta de Areia)",
+   "release": "Recorded 1980; first released 2002; first vinyl 2020, Far Out",
+   "why": "A whole score about the same closed railway, full of wordless vocals. One version of the song is introduced by a steam train.",
+   "evidence": [
+    "Scene graph"
+   ],
+   "play": "Milton Nascimento Último Trem Ponta de Areia",
+   "links": {
+    "youtube_id": "_CmItBar3to",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "elis-version",
+   "tier": "song",
+   "artist": "Elis Regina",
+   "title": "Ponta de Areia",
+   "release": "Elis, 1974, Philips",
+   "why": "Probably the first release of the song. Short and sung with the words up front, so it shows how much the wordless voice matters to the listener.",
+   "evidence": [
+    "Profile",
+    "Curators"
+   ],
+   "play": "Elis Regina Ponta de Areia 1974",
+   "links": {
+    "youtube_id": "96Q-eyNd2Ow",
+    "youtube_title": "Ponta De Areia",
+    "youtube_length": "2:57"
+   }
+  },
+  {
+   "id": "ewf-version",
+   "tier": "song",
+   "artist": "Earth, Wind & Fire",
+   "title": "Brazilian Rhyme (Ponta de Areia)",
+   "release": "All 'n All, 1977, Columbia",
+   "why": "Under a minute: the same melody sung wordlessly by Maurice White over a warm 1977 band. It is the second interlude on the album, after Runnin'.",
+   "evidence": [
+    "Profile",
+    "Sound match",
+    "Curators"
+   ],
+   "play": "Earth Wind Fire Brazilian Rhyme Ponta de Areia interlude",
+   "links": {
+    "youtube_id": "RJFAZQSdfG0",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "boca-livre-version",
+   "tier": "song",
+   "artist": "Boca Livre",
+   "title": "Ponta de Areia / Toada (Na Direção do Dia)",
+   "release": "Boca Livre, 1979, self-released",
+   "why": "A vocal-harmony group's version, on an album of intricate harmonies over gentle acoustic textures. Toada is the other key song.",
+   "evidence": [
+    "Scene graph"
+   ],
+   "play": "Boca Livre Toada Na Direção do Dia",
+   "links": {
+    "youtube_id": "2Gn-aC7qNGY",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "seiji-toda-version",
+   "tier": "song",
+   "artist": "Seiji Toda",
+   "title": "Ponta de Areia (Japanese cover)",
+   "release": "Hello World:), 1995",
+   "why": "Three Japanese-leaning radio hosts have played this cover. A wild card.",
+   "evidence": [
+    "Curators"
+   ],
+   "play": "戸田誠司 Ponta de Areia",
+   "links": {
+    "youtube_id": "BxolmsXAAVg",
+    "youtube_title": "Ponta de areia",
+    "youtube_length": "6:05"
+   }
+  },
+  {
+   "id": "paixao-e-fe",
+   "tier": "circle",
+   "artist": "Milton Nascimento",
+   "title": "Paixão e Fé",
+   "release": "Clube da Esquina 2, 1978, EMI-Odeon",
+   "why": "Sung with a boys' choir, like his own version of Ponta de Areia.",
+   "evidence": [
+    "Scene graph"
+   ],
+   "play": "Milton Nascimento Paixão e Fé Clube da Esquina 2",
+   "links": {
+    "youtube_id": "dl1CNQx7R-4",
+    "youtube_title": "Milton Nascimento - Paixão e Fé (Clube da Esquina 2 -1978)",
+    "youtube_length": "3:44"
+   }
+  },
+  {
+   "id": "olho-dagua",
+   "tier": "circle",
+   "artist": "Milton Nascimento",
+   "title": "Olho d'Água",
+   "release": "Clube da Esquina 2, 1978, EMI-Odeon",
+   "why": "The other boys' choir track on the same album.",
+   "evidence": [
+    "Scene graph"
+   ],
+   "play": "Milton Nascimento Olho d'Água Clube da Esquina 2",
+   "links": {
+    "youtube_id": "bI8fSfz-Gxk",
+    "youtube_title": "Milton Nascimento - Olho d'Agua",
+    "youtube_length": "4:31"
+   }
+  },
+  {
+   "id": "beto-lumiar",
+   "tier": "circle",
+   "artist": "Beto Guedes",
+   "title": "Lumiar",
+   "release": "A Página do Relâmpago Elétrico, 1977, EMI-Odeon",
+   "why": "A naturally high voice that slips towards falsetto, doubled, over plaintive and disarmingly pretty melodies.",
+   "evidence": [
+    "Scene graph"
+   ],
+   "play": "Beto Guedes Lumiar",
+   "links": {
+    "youtube_id": "uvx5Ea8CuQo",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "beto-maria-solidaria",
+   "tier": "circle",
+   "artist": "Beto Guedes",
+   "title": "Maria Solidária",
+   "release": "A Página do Relâmpago Elétrico, 1977, EMI",
+   "why": "Written by the same pair who wrote Ponta de Areia, Milton Nascimento and Fernando Brant.",
+   "evidence": [
+    "Scene graph"
+   ],
+   "play": "Beto Guedes Maria Solidária",
+   "links": {
+    "youtube_id": "7Vy0D8u4eos",
+    "youtube_title": "Beto Guedes - Maria Solidária (Ao Vivo)",
+    "youtube_length": "2:46"
+   }
+  },
+  {
+   "id": "nascente",
+   "tier": "circle",
+   "artist": "Flávio Venturini / Beto Guedes",
+   "title": "Nascente",
+   "release": "Beto Guedes 1977; Milton's version on Clube da Esquina 2, 1978",
+   "why": "A song the circle recorded more than once, called one of the most beautiful on Beto's album.",
+   "evidence": [
+    "Scene graph"
+   ],
+   "play": "Beto Guedes Nascente",
+   "links": {
+    "youtube_id": "n2N9a-M594U",
+    "youtube_title": "Beto Guedes - Nascente (1977)",
+    "youtube_length": "3:42"
+   }
+  },
+  {
+   "id": "lua-do-meio-dia",
+   "tier": "circle",
+   "artist": "Danilo Caymmi feat. Milton Nascimento",
+   "title": "Lua do Meio-Dia",
+   "release": "Cheiro Verde, 1977, Ana Terra",
+   "why": "A Brazilian review calls the album idyllic, meditative and unhurried, and singles out Milton's vocals on this track.",
+   "evidence": [
+    "Scene graph"
+   ],
+   "play": "Danilo Caymmi Lua do Meio-Dia Cheiro Verde",
+   "links": {
+    "youtube_id": "RX-3YSrmOZw",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "nelson-angelo-joyce",
+   "tier": "circle",
+   "artist": "Nelson Angelo e Joyce",
+   "title": "Tudo Começa de Novo",
+   "release": "Nelson Angelo e Joyce, 1972, Odeon",
+   "why": "Sophisticated in its simplicity; a reviewer says it sounds as if a farm or a forest were the third member.",
+   "evidence": [
+    "Scene graph"
+   ],
+   "play": "Nelson Angelo e Joyce Tudo Começa de Novo 1972",
+   "links": {
+    "youtube_id": "p6uLKmN_Zzk",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "vento-de-maio",
+   "tier": "circle",
+   "artist": "Lô Borges",
+   "title": "Vento de Maio",
+   "release": "A Via-Láctea, 1979, EMI-Odeon",
+   "why": "Called the high point of the album. Later than his famous 1972 record and less well known.",
+   "evidence": [
+    "Scene graph"
+   ],
+   "play": "Lô Borges Vento de Maio",
+   "links": {
+    "youtube_id": "erCu0HKrIIE",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "clareana",
+   "tier": "circle",
+   "artist": "Joyce",
+   "title": "Clareana",
+   "release": "Feminina, 1980, EMI-Odeon",
+   "why": "A lullaby written for her two infant daughters.",
+   "evidence": [
+    "Scene graph"
+   ],
+   "play": "Joyce Clareana Feminina",
+   "links": {
+    "youtube_id": "tMclSxEH1kU",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "calix-bento",
+   "tier": "circle",
+   "artist": "Milton Nascimento (song adapted by Tavinho Moura)",
+   "title": "Cálix Bento",
+   "release": "Geraes, 1976, EMI-Odeon. Tavinho Moura's own version: Como Vai Minha Aldeia, 1978",
+   "why": "A Minas folk procession song adapted by Tavinho Moura: the regional source music behind Milton's sound.",
+   "evidence": [
+    "Mechanics",
+    "Scene graph"
+   ],
+   "play": "Milton Nascimento Cálix Bento",
+   "links": {
+    "youtube_id": "iWiybROQMXU",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "vida-antiga",
+   "tier": "curators",
+   "artist": "Erasmo Carlos",
+   "title": "Vida Antiga",
+   "release": "Sonhos e Memórias 1941-1972, 1972, Polydor",
+   "why": "Two unrelated radio hosts placed it immediately before Ponta de Areia.",
+   "evidence": [
+    "Curators"
+   ],
+   "play": "Erasmo Carlos Vida Antiga",
+   "links": {
+    "youtube_id": "LQXCI7D2oBs",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "naranjita",
+   "tier": "curators",
+   "artist": "Manduka",
+   "title": "Naranjita",
+   "release": "Manduka, 1972, IRT (Chile)",
+   "why": "Three different curators picked this same track in sets built around Milton.",
+   "evidence": [
+    "Curators"
+   ],
+   "play": "Manduka Naranjita",
+   "links": {
+    "youtube_id": "Qmjy_4aZhwo",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "whenever-wherever",
+   "tier": "curators",
+   "artist": "Minnie Riperton",
+   "title": "Whenever, Wherever",
+   "release": "Come to My Garden, 1970, GRT",
+   "why": "A high, partly wordless voice, played right before Ponta de Areia on the NTS Breakfast Show. A second method independently suggested her Lovin' You.",
+   "evidence": [
+    "Curators",
+    "Mechanics"
+   ],
+   "play": "Minnie Riperton Whenever Wherever",
+   "links": {
+    "youtube_id": "ZOut7Yrg2jw",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "slow-dance",
+   "tier": "curators",
+   "artist": "Beverly Glenn-Copeland",
+   "title": "Slow Dance",
+   "release": "Keyboard Fantasies, 1986",
+   "why": "Warm keyboards and a tender high voice. Three curators play it in the same sets as Milton.",
+   "evidence": [
+    "Curators"
+   ],
+   "play": "Beverly Glenn-Copeland Slow Dance Keyboard Fantasies",
+   "links": {
+    "youtube_id": "7ScRuAwAXsI",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "mare-mansa",
+   "tier": "curators",
+   "artist": "As Ganhadeiras de Itapuã",
+   "title": "Maré Mansa",
+   "release": "As Ganhadeiras de Itapuã, 2014",
+   "why": "A women's folk choir from Bahia, played directly beside Milton by two different hosts.",
+   "evidence": [
+    "Curators"
+   ],
+   "play": "As Ganhadeiras de Itapuã Maré Mansa",
+   "links": {
+    "youtube_id": "B7yD2ZG7XBk",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "cordeiro-de-nana",
+   "tier": "curators",
+   "artist": "Os Tincoãs",
+   "title": "Cordeiro de Nanã",
+   "release": "Os Tincoãs, 1977, RCA Victor",
+   "why": "A close-harmony vocal trio singing a devotional song. Three curators pair them with Milton.",
+   "evidence": [
+    "Curators"
+   ],
+   "play": "Os Tincoãs Cordeiro de Nanã",
+   "links": {
+    "youtube_id": "74lFlp3C0pg",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "black-bag",
+   "tier": "curators",
+   "artist": "Ruth Garbus",
+   "title": "Black Bag",
+   "release": "Hello Everybody 7-inch, 2016, OSR Tapes",
+   "why": "Played next to Milton on two different folk-leaning shows.",
+   "evidence": [
+    "Curators"
+   ],
+   "play": "Ruth Garbus Black Bag",
+   "links": {}
+  },
+  {
+   "id": "bairro-negro",
+   "tier": "curators",
+   "artist": "Ana Mazzotti",
+   "title": "Bairro Negro",
+   "release": "Ninguém Vai Me Segurar, 1974, Top Tape",
+   "why": "Four curators programme her alongside Milton. Warm 1970s Brazilian electric piano.",
+   "evidence": [
+    "Curators"
+   ],
+   "play": "Ana Mazzotti Bairro Negro",
+   "links": {
+    "youtube_id": "kntJQsgH2UQ",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "chinese-cafe",
+   "tier": "curators",
+   "artist": "Joni Mitchell",
+   "title": "Chinese Café / Unchained Melody",
+   "release": "Wild Things Run Fast, 1982, Geffen",
+   "why": "The most repeated non-Brazilian neighbour: three curators play Joni next to Milton. A song about time passing.",
+   "evidence": [
+    "Curators"
+   ],
+   "play": "Joni Mitchell Chinese Cafe Unchained Melody",
+   "links": {
+    "youtube_id": "Z2bIGm64Lcw",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "this-time-around",
+   "tier": "curators",
+   "artist": "Jessica Pratt",
+   "title": "This Time Around",
+   "release": "Quiet Signs, 2019, Mexican Summer",
+   "why": "Played two tracks before Ponta de Areia by Flo, the host who has played the song seven times.",
+   "evidence": [
+    "Curators"
+   ],
+   "play": "Jessica Pratt This Time Around",
+   "links": {
+    "youtube_id": "FDi6C8AeTVI",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "amarsi-un-po",
+   "tier": "curators",
+   "artist": "Lucio Battisti",
+   "title": "Amarsi un po'",
+   "release": "Io tu noi tutti, 1977, Numero Uno",
+   "why": "The Avalanches played it straight after Ponta de Areia. A second method independently suggested his I giardini di marzo.",
+   "evidence": [
+    "Curators",
+    "Sound match"
+   ],
+   "play": "Lucio Battisti Amarsi un po",
+   "links": {
+    "youtube_id": "RQ5PdErrCJc",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "giardini-di-marzo",
+   "tier": "feeling",
+   "artist": "Lucio Battisti",
+   "title": "I giardini di marzo",
+   "release": "Umanamente uomo: il sogno, 1972, Numero Uno",
+   "why": "A song about a poor postwar childhood, with Hammond organ, piano, strings and choir.",
+   "evidence": [
+    "Sound match",
+    "Curators"
+   ],
+   "play": "Lucio Battisti I giardini di marzo",
+   "links": {
+    "youtube_id": "1xZTc7HwBTI",
+    "youtube_title": "Lucio Battisti - I giardini di marzo",
+    "youtube_length": "5:31"
+   }
+  },
+  {
+   "id": "wonderous-stories",
+   "tier": "feeling",
+   "artist": "Yes",
+   "title": "Wonderous Stories",
+   "release": "Going for the One, 1977, Atlantic",
+   "why": "A clear, soaring high tenor on an angelic acoustic song, written about a beautiful day you want to remember for years.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "Yes Wonderous Stories",
+   "links": {
+    "youtube_id": "f7pk3iinPBE",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "naturally",
+   "tier": "feeling",
+   "artist": "Kalapana",
+   "title": "Naturally",
+   "release": "Kalapana, 1975, Abattoir",
+   "why": "Hawaiian soft rock: sad and beautiful, with subtle harmonies and lustrous strings.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "Kalapana Naturally 1975",
+   "links": {
+    "youtube_id": "twHNJbvKryM",
+    "youtube_title": "Naturally (Remastered)",
+    "youtube_length": "4:28"
+   }
+  },
+  {
+   "id": "hiilawe",
+   "tier": "feeling",
+   "artist": "Gabby Pahinui",
+   "title": "Hi'ilawe (1972 version)",
+   "release": "Gabby, 1972, Panini",
+   "why": "Hawaiian falsetto over slack-key guitar. The most unexpected match for the voice.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "Gabby Pahinui Hi'ilawe 1972",
+   "links": {
+    "youtube_id": "6UFdA20Fv0k",
+    "youtube_title": "Hi'ilawe",
+    "youtube_length": "4:09"
+   }
+  },
+  {
+   "id": "feuilles-oh",
+   "tier": "feeling",
+   "artist": "Art Garfunkel",
+   "title": "Feuilles-Oh / Do Space Men Pass Dead Souls on Their Way to the Moon?",
+   "release": "Angel Clare, 1973, Columbia",
+   "why": "The purest high tenor here, on a folk song, in warm 1973 studio sound.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "Art Garfunkel Feuilles-Oh Do Space Men Pass Dead Souls",
+   "links": {
+    "youtube_id": "kQpo8h2TGco",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "crema",
+   "tier": "feeling",
+   "artist": "Carlos Aguirre Grupo",
+   "title": "Crema (album; start with Los Tres Deseos de Siempre)",
+   "release": "2000, Shagrada Medra",
+   "why": "Argentine river-country folk rhythms with rich modern chords and a gentle voice: Argentina's answer to the Minas sound.",
+   "evidence": [
+    "Mechanics",
+    "Scene graph"
+   ],
+   "play": "Carlos Aguirre Grupo Crema",
+   "links": {
+    "bandcamp": "https://shagradamedra.bandcamp.com",
+    "youtube_id": "DPy1QFJKj7k",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "mateo",
+   "tier": "feeling",
+   "artist": "Eduardo Mateo",
+   "title": "Mateo Solo Bien Se Lame (album; start with Yulelé)",
+   "release": "1972, De la Planta (Uruguay)",
+   "why": "Uruguay's close parallel to Milton's circle: lilting, intimate songs that shift from life-affirming to melancholic.",
+   "evidence": [
+    "Mechanics",
+    "Scene graph"
+   ],
+   "play": "Eduardo Mateo Mateo Solo Bien Se Lame",
+   "links": {
+    "youtube_id": "QPabHi9l4b0",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "tonada-luna-llena",
+   "tier": "feeling",
+   "artist": "Simón Díaz",
+   "title": "Tonada de Luna Llena",
+   "release": "Tonadas, 1974, Palacio (Venezuela)",
+   "why": "A Venezuelan herdsman's lament with long high held notes, cousin to the Minas folk form Milton drew on.",
+   "evidence": [
+    "Mechanics",
+    "Sound match"
+   ],
+   "play": "Simón Díaz Tonada de Luna Llena",
+   "links": {
+    "youtube_id": "htszY_XK87A",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "cantigas-do-maio",
+   "tier": "feeling",
+   "artist": "José Afonso",
+   "title": "Milho Verde",
+   "release": "Cantigas do Maio, 1971, Orfeu",
+   "why": "Portuguese folk song and communal singing arranged with electric piano and Hammond organ.",
+   "evidence": [
+    "Mechanics"
+   ],
+   "play": "José Afonso Milho Verde Cantigas do Maio",
+   "links": {
+    "youtube_id": "JUN0-w3v608",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "lovin-you",
+   "tier": "built",
+   "artist": "Minnie Riperton",
+   "title": "Lovin' You",
+   "release": "Perfect Angel, 1974, Epic",
+   "why": "A lullaby-simple melody, a high voice rising into wordless notes, and nothing but electric piano and guitar underneath.",
+   "evidence": [
+    "Mechanics",
+    "Curators"
+   ],
+   "play": "Minnie Riperton Lovin' You",
+   "links": {
+    "youtube_id": "HpJ89eaALCg",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "on-horseback",
+   "tier": "built",
+   "artist": "Mike Oldfield",
+   "title": "On Horseback (and Ommadawn Part One)",
+   "release": "The closing section of Ommadawn Part 2, 1975, Virgin; also a 1975 B-side",
+   "why": "Same year as Milton's version: folk tunes cycled round and round, chanted syllables that aren't words, and a children's choir.",
+   "evidence": [
+    "Mechanics",
+    "Sound match"
+   ],
+   "play": "Mike Oldfield On Horseback Ommadawn",
+   "links": {
+    "youtube_id": "FrbmePR-mUk",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "christmas-time",
+   "tier": "built",
+   "artist": "Vince Guaraldi Trio",
+   "title": "Christmas Time Is Here (Vocal)",
+   "release": "A Charlie Brown Christmas, 1965, Fantasy",
+   "why": "A children's choir carrying a simple tune in waltz time over rich, wistful chords.",
+   "evidence": [
+    "Mechanics"
+   ],
+   "play": "Vince Guaraldi Christmas Time Is Here vocal",
+   "links": {
+    "youtube_id": "4bbWbaxxUno",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "histoires-sans-paroles",
+   "tier": "built",
+   "artist": "Harmonium",
+   "title": "Histoires sans paroles",
+   "release": "Si on avait besoin d'une cinquième saison, 1975, Celebration",
+   "why": "Quebec folk songwriting with orchestral harmony and a wordless vocal. The title means stories without words.",
+   "evidence": [
+    "Mechanics"
+   ],
+   "play": "Harmonium Histoires sans paroles",
+   "links": {
+    "youtube_id": "YD93_Hz_YgI",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "sea-song",
+   "tier": "built",
+   "artist": "Robert Wyatt",
+   "title": "Sea Song",
+   "release": "Rock Bottom, 1974, Virgin",
+   "why": "A childlike, wobbly tune over keyboards that ends with the voice spiralling up into wordless falsetto.",
+   "evidence": [
+    "Mechanics"
+   ],
+   "play": "Robert Wyatt Sea Song",
+   "links": {
+    "youtube_id": "agCX2RQWN44",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "tizita",
+   "tier": "built",
+   "artist": "Hailu Mergia",
+   "title": "Tizita",
+   "release": "Lala Belu, 2018, Awesome Tapes From Africa",
+   "why": "Tizita is an Ethiopian five-note mode whose name means memory or nostalgia, played here as a waltzing ballad on keyboards.",
+   "evidence": [
+    "Mechanics"
+   ],
+   "play": "Hailu Mergia Tizita Lala Belu",
+   "links": {
+    "youtube_id": "KEUNJMgg_1Q",
+    "youtube_title": "Full album; Tizita is the first track"
+   }
+  },
+  {
+   "id": "river-man",
+   "tier": "longshot",
+   "artist": "Nick Drake",
+   "title": "River Man",
+   "release": "Five Leaves Left, 1969, Island",
+   "why": "A folk melody over an uneven five-beat bar with strings flowing across it. A curator also played Drake next to Milton.",
+   "evidence": [
+    "Mechanics",
+    "Curators"
+   ],
+   "play": "Nick Drake River Man",
+   "links": {
+    "youtube_id": "idcaRTg4-fM",
+    "youtube_title": "Nick Drake - River Man (Video)",
+    "youtube_length": "4:31"
+   }
+  },
+  {
+   "id": "vaka",
+   "tier": "longshot",
+   "artist": "Sigur Rós",
+   "title": "Untitled 1 (Vaka)",
+   "release": "( ), 2002",
+   "why": "A high voice singing invented syllables over hymn-like harmony. Much slower and colder in texture.",
+   "evidence": [
+    "Mechanics",
+    "Sound match"
+   ],
+   "play": "Sigur Rós Vaka Untitled 1",
+   "links": {
+    "youtube_id": "3sry34AOwlU",
+    "youtube_title": "Sigur Rós - Untitled #1 - Vaka (Official 4K Remastered Music Video)",
+    "youtube_length": "6:36"
+   }
+  },
+  {
+   "id": "slow-train",
+   "tier": "longshot",
+   "artist": "Flanders and Swann",
+   "title": "Slow Train",
+   "release": "1963",
+   "why": "The closest match on subject, not sound: a lament for closed British railway stations, sung as a list of their names.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "Flanders and Swann Slow Train",
+   "links": {
+    "youtube_id": "U6OHD2uCpfU",
+    "youtube_title": "Flanders and Swann - The Slow Train",
+    "youtube_length": "2:39"
+   }
+  },
+  {
+   "id": "walking-in-the-air",
+   "tier": "longshot",
+   "artist": "Howard Blake (sung by Peter Auty)",
+   "title": "Walking in the Air",
+   "release": "The Snowman, 1982",
+   "why": "A choirboy's voice on a simple tune about flight and childhood. Tests whether the childlike voice is the heart of it.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "Walking in the Air Peter Auty The Snowman",
+   "links": {
+    "youtube_id": "Hde-KGQoLko",
+    "youtube_title": "The Snowman - Walking In The Air (1080p) (HD)",
+    "youtube_length": "3:48"
+   }
+  },
+  {
+   "id": "mykonos",
+   "tier": "longshot",
+   "artist": "Fleet Foxes",
+   "title": "Mykonos",
+   "release": "Sun Giant EP, 2008, Sub Pop",
+   "why": "The modern heir to high, honeyed group voices on a folk tune.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "Fleet Foxes Mykonos",
+   "links": {
+    "youtube_id": "DT-dxG4WWf4",
+    "youtube_title": "Fleet Foxes - Mykonos [OFFICIAL VIDEO]",
+    "youtube_length": "3:49"
+   }
+  }
+ ]
+}

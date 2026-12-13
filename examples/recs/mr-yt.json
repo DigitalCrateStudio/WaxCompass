@@ -1,0 +1,1217 @@
+{
+ "seed": {
+  "name": "Mr. YT",
+  "description": "Example seed: Mr. YT (Yuji Takenouchi) and his aliases: missing soul, Missing Project, TEK OF 606, Disposable. Melodic, emotive 1990s deep house and ambient house with glassy pads. Researched December 2026."
+ },
+ "tiers": [
+  {
+   "id": "own",
+   "name": "More of him",
+   "description": "His own records under other names, in case you haven't heard them all."
+  },
+  {
+   "id": "closest",
+   "name": "Closest neighbours",
+   "description": "Found independently by two or more research methods."
+  },
+  {
+   "id": "japan",
+   "name": "Japanese house and listening techno",
+   "description": "His own scene and its neighbours."
+  },
+  {
+   "id": "feeling",
+   "name": "Same feeling, different scene",
+   "description": "Detroit, Chicago, Italy, Germany and the UK."
+  },
+  {
+   "id": "digs",
+   "name": "Sought-after records from the Discogs dig",
+   "description": "Same styles and years as Mr. YT, highly rated, and wanted by far more collectors than own them."
+  },
+  {
+   "id": "now",
+   "name": "Making this sound now",
+   "description": "Producers and labels from roughly 2012 onward."
+  },
+  {
+   "id": "longshot",
+   "name": "Long shots",
+   "description": "Weaker evidence or a looser match. Useful for telling me where the edges are."
+  }
+ ],
+ "items": [
+  {
+   "id": "teen-daze-focus",
+   "tier": "own",
+   "artist": "Teen Daze (dublab)",
+   "title": "Easy Listening: Mr. YT focus",
+   "release": "Radio show, 21 May 2025",
+   "why": "A whole hour of Takenouchi across all his aliases, including the rarer remixes. The quickest way to hear the deep catalogue.",
+   "evidence": [
+    "DJ tracklists"
+   ],
+   "play": "Teen Daze Easy Listening Mr. YT focus dublab",
+   "links": {
+    "url": "https://www.mixcloud.com/dublab/teen-daze-easy-listening-mr-yt-focus-052125/",
+    "url_label": "Mixcloud"
+   }
+  },
+  {
+   "id": "universo",
+   "tier": "own",
+   "artist": "Mr. YT",
+   "title": "Universo EP (start with Tauro)",
+   "release": "2026, Short Span",
+   "why": "His first new Mr. YT record in 28 years. Reviewers call the B-side yearning, sunset ambient house.",
+   "evidence": [
+    "Profile"
+   ],
+   "play": "Mr. YT Tauro Universo Short Span",
+   "links": {
+    "bandcamp": "https://elementsofsouls.bandcamp.com/",
+    "youtube_id": "zQdjb1TXHCY",
+    "youtube_title": "Mr. YT - Tauro",
+    "youtube_length": "5:37"
+   }
+  },
+  {
+   "id": "missing-soul-regard-rt",
+   "tier": "own",
+   "artist": "Missing Soul",
+   "title": "Regard (Ron Trent Remix)",
+   "release": "2016, Future Vision FVW 004",
+   "why": "Ron Trent, one of his stated influences, remixing his own Parfum track. A record shop flagged it as a double tip.",
+   "evidence": [
+    "Label graph",
+    "DJ tracklists"
+   ],
+   "play": "Missing Soul Regard Ron Trent Remix",
+   "links": {
+    "youtube_id": "vd4a-tATGxM",
+    "youtube_title": "(link taken from the Discogs entry for this release)",
+    "discogs": "https://www.discogs.com/release/9147343"
+   }
+  },
+  {
+   "id": "missingsoul-edge",
+   "tier": "own",
+   "artist": "missingsoul",
+   "title": "edge of the soul (album)",
+   "release": "2014, Elements Of Souls",
+   "why": "His jazzier, Latin-tinged deep house album. Six fans in the Bandcamp sample own it.",
+   "evidence": [
+    "Profile",
+    "Fan collections"
+   ],
+   "play": "missingsoul edge of the soul Across Your Mind",
+   "links": {
+    "bandcamp": "https://elementsofsouls.bandcamp.com/",
+    "youtube_id": "mLpn0K6I-rk",
+    "youtube_title": "Across Your Mind",
+    "youtube_length": "7:01"
+   }
+  },
+  {
+   "id": "poisson-galaxy",
+   "tier": "own",
+   "artist": "Missing Project",
+   "title": "Poisson D'Avril (Galaxy Dub)",
+   "release": "1999; on Virtual Dreams II (2024, Music From Memory)",
+   "why": "His ambient 'listening techno' side. Ten NTS shows and two Hessle Audio sets have played it.",
+   "evidence": [
+    "Profile",
+    "DJ tracklists"
+   ],
+   "play": "Missing Project Poisson D'Avril Galaxy Dub",
+   "links": {
+    "bandcamp": "https://music-from-memory.bandcamp.com/album/virtual-dreams-ii-ambient-explorations-in-the-house-techno-age-japan-1993-1999",
+    "youtube_id": "fw9s8BCr1bU",
+    "youtube_title": "Missing Project - Poisson D'Avril (Galaxy Dub)",
+    "youtube_length": "7:44"
+   }
+  },
+  {
+   "id": "planetrax",
+   "tier": "own",
+   "artist": "Disposable",
+   "title": "Complete Planetrax",
+   "release": "1997-98 EPs, compiled 2012, Elements Of Souls",
+   "why": "His minimal techno alias with a planet per track. Harder and sparser than Mr. YT.",
+   "evidence": [
+    "Profile",
+    "Fan collections"
+   ],
+   "play": "Disposable Planetrax Diatomyc Neptune",
+   "links": {
+    "bandcamp": "https://elementsofsouls.bandcamp.com/",
+    "youtube_id": "TKxGo17Jp-w",
+    "youtube_title": "DISPOSABLE - Complete Planetrax 01. Neptune",
+    "youtube_length": "8:48"
+   }
+  },
+  {
+   "id": "beltran-ten-days",
+   "tier": "closest",
+   "artist": "John Beltran",
+   "title": "Ten Days of Blue (start with Collage of Dreams)",
+   "release": "1996, Peacefrog",
+   "why": "NTS's own blurb describes Mr. YT as akin to a jam between John Beltran and Sterac. Warm, melodic Detroit ambient house from the same years.",
+   "evidence": [
+    "Label graph",
+    "Fan collections",
+    "DJ tracklists"
+   ],
+   "play": "John Beltran Collage of Dreams",
+   "links": {
+    "bandcamp": "https://peacefrog.bandcamp.com/album/ten-days-of-blue-album",
+    "youtube_id": "EPFR8ESsNg8",
+    "youtube_title": "John Beltran - Collage of Dreams",
+    "youtube_length": "6:03"
+   }
+  },
+  {
+   "id": "beltran-moving",
+   "tier": "closest",
+   "artist": "John Beltran",
+   "title": "Moving Through Here",
+   "release": "1997, Apollo",
+   "why": "Same label and same year as Southern Paradise. The closest Apollo labelmate in spirit.",
+   "evidence": [
+    "Label graph",
+    "Fan collections"
+   ],
+   "play": "John Beltran Moving Through Here Apollo 1997",
+   "links": {
+    "youtube_id": "wq71JuaXvhY",
+    "youtube_title": "John Beltran - Moving Through Here (1997)",
+    "youtube_length": "1:06:41"
+   }
+  },
+  {
+   "id": "terada-far-east",
+   "tier": "closest",
+   "artist": "Soichi Terada",
+   "title": "Sounds From The Far East",
+   "release": "2015 compilation of 1990s tracks, Rush Hour",
+   "why": "Japanese 90s deep house with the same melodic clarity; the press compared Mr. YT's reissue directly to this one. Floating Points plays Terada right before Mr. YT's Evening.",
+   "evidence": [
+    "Label graph",
+    "DJ tracklists",
+    "Fan collections",
+    "Sound match"
+   ],
+   "play": "Soichi Terada Sounds From The Far East",
+   "links": {
+    "bandcamp": "https://soichiterada.bandcamp.com/album/sounds-from-the-far-east",
+    "youtube_id": "mbIAjaA7XQA",
+    "youtube_title": "Soichi Terada – Sounds From The Far East (Full Album)",
+    "youtube_length": "1:01:12"
+   }
+  },
+  {
+   "id": "move-d-kunststoff",
+   "tier": "closest",
+   "artist": "Move D",
+   "title": "Kunststoff",
+   "release": "1995, Source; reissued 2018",
+   "why": "Cosy melodic chords and a childlike glockenspiel-style melody, close to Regard. Move D tracks sit next to Mr. YT in four tracklists, and he has played Regard himself.",
+   "evidence": [
+    "DJ tracklists",
+    "Fan collections",
+    "Sound match",
+    "Discogs dig"
+   ],
+   "play": "Move D Eastman Kunststoff",
+   "links": {
+    "youtube_id": "E-QV4n-z-9k",
+    "youtube_title": "Move D - Eastman",
+    "youtube_length": "6:37",
+    "discogs": "https://www.discogs.com/release/14432"
+   }
+  },
+  {
+   "id": "yokota-tobiume",
+   "tier": "closest",
+   "artist": "Susumu Yokota",
+   "title": "Tobiume",
+   "release": "Sakura, 1999, Skintone",
+   "why": "The most frequent neighbour on the ambient side: three different DJs put Yokota beside Mr. YT.",
+   "evidence": [
+    "DJ tracklists",
+    "Fan collections",
+    "Sound match",
+    "Discogs dig"
+   ],
+   "play": "Susumu Yokota Tobiume",
+   "links": {
+    "youtube_id": "eu6rBUu5-SA",
+    "youtube_title": "Tobiume",
+    "youtube_length": "4:39",
+    "discogs": "https://www.discogs.com/release/5404589"
+   }
+  },
+  {
+   "id": "global-comm-the-way",
+   "tier": "closest",
+   "artist": "Global Communication",
+   "title": "The Way (Secret Ingredients Mix)",
+   "release": "1996",
+   "why": "Three independent DJs placed Global Communication directly next to Mr. YT. Lush, warm house from the ambient duo behind 76:14.",
+   "evidence": [
+    "DJ tracklists",
+    "Sound match",
+    "Fan collections"
+   ],
+   "play": "Global Communication The Way Secret Ingredients Mix",
+   "links": {
+    "bandcamp": "https://globalc0mmunication.bandcamp.com/album/the-way-the-deep",
+    "youtube_id": "kNcHM5zJGt4",
+    "youtube_title": "Global Communication- The Way (Secret Ingredients mix) CLASS",
+    "youtube_length": "10:31"
+   }
+  },
+  {
+   "id": "ron-trent-morning-factory",
+   "tier": "closest",
+   "artist": "Ron Trent & Chez Damier",
+   "title": "Morning Factory",
+   "release": "1990s, Prescription",
+   "why": "Both are named influences on the Mr. YT EPs, and this is the dreamy cornerstone of that Chicago sound.",
+   "evidence": [
+    "Label graph",
+    "Fan collections",
+    "DJ tracklists"
+   ],
+   "play": "Chez Damier Ron Trent Morning Factory",
+   "links": {
+    "youtube_id": "qdsVaPTKlaw",
+    "youtube_title": "Chez Damier & Ron Trent - Morning Factory (Original Mix)",
+    "youtube_length": "10:42"
+   }
+  },
+  {
+   "id": "kuniyuki-all-these",
+   "tier": "closest",
+   "artist": "Kuniyuki Takahashi",
+   "title": "All These Things",
+   "release": "2007, Mule Musiq",
+   "why": "Japanese deep house that builds slowly to sublime peaks. Like Takenouchi, he has also composed game soundtracks.",
+   "evidence": [
+    "Label graph",
+    "Fan collections",
+    "DJ tracklists"
+   ],
+   "play": "Kuniyuki Takahashi All These Things",
+   "links": {
+    "bandcamp": "https://mulemusiq.bandcamp.com/album/all-these-things",
+    "youtube_id": "RDP1Pnn2r_w",
+    "youtube_title": "All These Things Feat. Josée Hurlock",
+    "youtube_length": "11:15"
+   }
+  },
+  {
+   "id": "infiniti-moon-beam",
+   "tier": "closest",
+   "artist": "Infiniti (Juan Atkins)",
+   "title": "Moon Beam / Sunlight",
+   "release": "On Infiniti Collection, Tresor reissue",
+   "why": "Test Pressing on NTS has played Infiniti directly beside the new Universo tracks twice.",
+   "evidence": [
+    "DJ tracklists",
+    "Fan collections"
+   ],
+   "play": "Infiniti Juan Atkins Moon Beam",
+   "links": {
+    "bandcamp": "https://tresorberlin.bandcamp.com/album/infiniti-collection-remastered-expanded",
+    "youtube_id": "Z8Q2-3bDyMw",
+    "youtube_title": "Infiniti Feat. Juan Atkins - Moon Beam (Remastered)",
+    "youtube_length": "7:39"
+   }
+  },
+  {
+   "id": "vince-watson-solitude",
+   "tier": "closest",
+   "artist": "Vince Watson",
+   "title": "Solitude",
+   "release": "See also the Biologique LP",
+   "why": "Played straight into Pacific Jazz on NTS; Floating Points plays him too. Emotive, string-and-pad deep techno.",
+   "evidence": [
+    "DJ tracklists",
+    "Fan collections"
+   ],
+   "play": "Vince Watson Solitude",
+   "links": {
+    "bandcamp": "https://vincewatson.bandcamp.com/album/archives-biologique-lp-remastered",
+    "youtube_id": "yC31hr8DyrM",
+    "youtube_title": "Vince Watson - Solitude",
+    "youtube_length": "4:28"
+   }
+  },
+  {
+   "id": "wamdue-branching",
+   "tier": "closest",
+   "artist": "Wamdue Kids",
+   "title": "These Branching Moments",
+   "release": "1996, Peacefrog",
+   "why": "One of the few 1990s records that recurs in fan collections, and two DJs played Wamdue beside Mr. YT.",
+   "evidence": [
+    "DJ tracklists",
+    "Fan collections"
+   ],
+   "play": "Wamdue Kids These Branching Moments",
+   "links": {
+    "bandcamp": "https://peacefrog.bandcamp.com/album/these-branching-moments-album",
+    "youtube_id": "2Wq2uVux1y0",
+    "youtube_title": "Wamdue Kids - These Branching Moments [Full Album]",
+    "youtube_length": "57:58"
+   }
+  },
+  {
+   "id": "larry-heard-alien",
+   "tier": "closest",
+   "artist": "Larry Heard",
+   "title": "Alien",
+   "release": "1996, Black Market International",
+   "why": "Spaced-out ambient deep house, described as floaty ambient in the vein of Global Communication. Two DJs paired Heard with Mr. YT.",
+   "evidence": [
+    "DJ tracklists",
+    "Sound match"
+   ],
+   "play": "Larry Heard Alien 1996 album",
+   "links": {
+    "youtube_id": "rdp3_VVdtDQ",
+    "youtube_title": "Larry Heard - Alien (1996)",
+    "youtube_length": "1:09:50"
+   }
+  },
+  {
+   "id": "virtual-dreams-2",
+   "tier": "japan",
+   "artist": "Various",
+   "title": "Virtual Dreams II: Ambient Explorations in the House & Techno Age, Japan 1993-1999",
+   "release": "2024, Music From Memory",
+   "why": "The compilation of his own scene, Japanese 'listening techno'. Includes his Missing Project track.",
+   "evidence": [
+    "Label graph",
+    "Sound match",
+    "Discogs dig"
+   ],
+   "play": "Virtual Dreams II Ambient Explorations Japan 1993-1999",
+   "links": {
+    "bandcamp": "https://music-from-memory.bandcamp.com/album/virtual-dreams-ii-ambient-explorations-in-the-house-techno-age-japan-1993-1999",
+    "youtube_id": "Jt0uT-tICpo",
+    "youtube_title": "(link taken from the Discogs entry for this release)",
+    "discogs": "https://www.discogs.com/release/32008499"
+   }
+  },
+  {
+   "id": "modern-living-snow-bird",
+   "tier": "japan",
+   "artist": "Modern Living",
+   "title": "Snow Bird",
+   "release": "1998, FORM@ (Art Form 2); also on Virtual Dreams II",
+   "why": "A labelmate on the same compilation as Missing Project. A review hears a resting-heartbeat pulse floating on romantic swells.",
+   "evidence": [
+    "Label graph",
+    "Discogs dig"
+   ],
+   "play": "Modern Living Snow Bird Virtual Dreams",
+   "links": {
+    "youtube_id": "Qz9o1YwAZOo",
+    "youtube_title": "Snow Bird",
+    "youtube_length": "7:23",
+    "discogs": "https://www.discogs.com/release/264094"
+   }
+  },
+  {
+   "id": "virgo-landform",
+   "tier": "japan",
+   "artist": "Virgo",
+   "title": "Landform Code",
+   "release": "1998, FORM@; reissued 2026, WRWTFWW",
+   "why": "Called one of the few masterpiece albums of Japanese listening techno. DJs play Virgo next to his Missing Project track.",
+   "evidence": [
+    "Label graph",
+    "DJ tracklists",
+    "Discogs dig"
+   ],
+   "play": "Virgo Landform Code FORM@",
+   "links": {
+    "bandcamp": "https://wereleasewhateverthefuckwewantrecords.bandcamp.com/album/landform-code",
+    "youtube_id": "E-5ixhqdknU",
+    "youtube_title": "(link taken from the Discogs entry for this release)",
+    "discogs": "https://www.discogs.com/release/251544"
+   }
+  },
+  {
+   "id": "art-form-1",
+   "tier": "japan",
+   "artist": "Various (FORM@ Records)",
+   "title": "Art Form I",
+   "release": "1997; reissued 2026, WRWTFWW",
+   "why": "The first compilation from the Tokyo label he recorded for: emotionally driven machine music, compared to early Carl Craig and B12.",
+   "evidence": [
+    "Label graph",
+    "Discogs dig"
+   ],
+   "play": "Art Form I FORM@ Records Tensor Gently Drifting",
+   "links": {
+    "bandcamp": "https://wereleasewhateverthefuckwewantrecords.bandcamp.com/album/art-form-i",
+    "youtube_id": "85Ob1l9jP_A",
+    "youtube_title": "(link taken from the Discogs entry for this release)",
+    "discogs": "https://www.discogs.com/release/251268"
+   }
+  },
+  {
+   "id": "shinichiro-yokota",
+   "tier": "japan",
+   "artist": "Shinichiro Yokota",
+   "title": "Ultimate Yokota 1991-2019",
+   "release": "2019, Sound Of Vast",
+   "why": "Melodious, neon-bright house with organs straight from an arcade game. Terada's partner at Far East Recording.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "Shinichiro Yokota Do It Again",
+   "links": {
+    "youtube_id": "-5db2bOtVJ8",
+    "youtube_title": "Shinichiro Yokota - Do It Again",
+    "youtube_length": "5:47"
+   }
+  },
+  {
+   "id": "kaito-special-life",
+   "tier": "japan",
+   "artist": "Kaito",
+   "title": "Special Life / Hundred Million Light Years",
+   "release": "2002 and 2006, Kompakt",
+   "why": "Soaring, euphoric melodies over a warm four-four beat. Yearning Japanese melodic house.",
+   "evidence": [
+    "Label graph",
+    "Sound match"
+   ],
+   "play": "Kaito Hundred Million Light Years Kompakt",
+   "links": {
+    "youtube_id": "oHhByMEB4jE",
+    "youtube_title": "Kaito - Hundred Million Lightyears 'Kompakt Total 6' Album",
+    "youtube_length": "6:33"
+   }
+  },
+  {
+   "id": "hiroshi-matsui",
+   "tier": "japan",
+   "artist": "Hiroshi Matsui",
+   "title": "A Love From Tokyo 1991-2003",
+   "release": "2023, Sound Of Vast",
+   "why": "Japanese deep house from the same years, with titles like Dancing On Mars that match his planetary themes.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "Hiroshi Matsui A Love From Tokyo",
+   "links": {
+    "youtube_id": "MTgGV0QDcvE",
+    "youtube_title": "Hiroshi Matsui - Earth In Blue",
+    "youtube_length": "8:13"
+   }
+  },
+  {
+   "id": "yokota-acid-fuji",
+   "tier": "japan",
+   "artist": "Susumu Yokota",
+   "title": "Acid Mt. Fuji",
+   "release": "1994, Sublime; remastered 2024",
+   "why": "Japanese listening techno at dance tempo. Fans of Mr. YT own it.",
+   "evidence": [
+    "Fan collections",
+    "Sound match"
+   ],
+   "play": "Susumu Yokota Acid Mt. Fuji",
+   "links": {
+    "bandcamp": "https://musicmine.bandcamp.com/album/acid-mt-fuji-remastered-30th-anniversary-edition",
+    "youtube_id": "lSY1tyuR3WQ",
+    "youtube_title": "Susumu Yokota - Acid Mt. Fuji full album(1994)",
+    "youtube_length": "1:13:21"
+   }
+  },
+  {
+   "id": "ken-ishii-deep-sleep",
+   "tier": "japan",
+   "artist": "Ken Ishii",
+   "title": "Deep Sleep",
+   "release": "1993, Apollo",
+   "why": "The Japanese precedent on the same Belgian label family, from his ambient-leaning early work.",
+   "evidence": [
+    "Label graph",
+    "Sound match"
+   ],
+   "play": "Ken Ishii Deep Sleep Apollo 1993",
+   "links": {
+    "youtube_id": "zY4at81laVY",
+    "youtube_title": "Ken Ishii - Deep Sleep (1993) [Full EP]",
+    "youtube_length": "19:14"
+   }
+  },
+  {
+   "id": "dream-house-3",
+   "tier": "feeling",
+   "artist": "Various",
+   "title": "Welcome To Paradise Vol. III: Italian Dream House 90-94",
+   "release": "2018, Safe Trip",
+   "why": "Sweetly melodic, blissful Italian house with soothing synth washes. The best match for the Southern Paradise EP. Laurent Garnier played Italian dream house next to Mr. YT in 1997.",
+   "evidence": [
+    "Sound match",
+    "DJ tracklists"
+   ],
+   "play": "Leo Anibaldi Waves",
+   "links": {}
+  },
+  {
+   "id": "aakmael",
+   "tier": "feeling",
+   "artist": "DJ Aakmael",
+   "title": "This Side",
+   "release": "",
+   "why": "Three different DJs played Aakmael right beside Mr. YT. Deep, dusty American house.",
+   "evidence": [
+    "DJ tracklists"
+   ],
+   "play": "DJ Aakmael This Side",
+   "links": {}
+  },
+  {
+   "id": "rick-wade",
+   "tier": "feeling",
+   "artist": "Rick Wade",
+   "title": "2 AM Detroit",
+   "release": "",
+   "why": "Paired with Mr. YT in two sets 15 years apart, including a 1998 New York set.",
+   "evidence": [
+    "DJ tracklists"
+   ],
+   "play": "Rick Wade 2 AM Detroit",
+   "links": {
+    "youtube_id": "ZrSiAXkunpo",
+    "youtube_title": "Rick Wade - 2 AM Detroit (clean)",
+    "youtube_length": "5:52"
+   }
+  },
+  {
+   "id": "sterac",
+   "tier": "feeling",
+   "artist": "Sterac (Steve Rachmad)",
+   "title": "Secret Life of Machines",
+   "release": "1995, 100% Pure",
+   "why": "The other half of the NTS comparison: a jam between John Beltran and Sterac. Seven Mr. YT fans follow him on Bandcamp.",
+   "evidence": [
+    "Fan collections"
+   ],
+   "play": "Sterac Secret Life of Machines",
+   "links": {
+    "bandcamp": "https://sterac.bandcamp.com",
+    "youtube_id": "uZBU86QH964",
+    "youtube_title": "Sterac - The secret life of machines",
+    "youtube_length": "5:55"
+   }
+  },
+  {
+   "id": "b12",
+   "tier": "feeling",
+   "artist": "B12",
+   "title": "Electro-Soma",
+   "release": "1993, Warp",
+   "why": "Impeccable emotive techno with optimistic pads and sci-fi themes. For the Missing Project and Disposable side.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "B12 Hall of Mirrors Electro-Soma",
+   "links": {
+    "youtube_id": "EwHIBf1mGJg",
+    "youtube_title": "Hall Of Mirrors",
+    "youtube_length": "6:39"
+   }
+  },
+  {
+   "id": "as-one-reflections",
+   "tier": "feeling",
+   "artist": "As One (Kirk Degiorgio)",
+   "title": "Reflections",
+   "release": "1994, New Electronica; reissued 2024",
+   "why": "Jazz-coloured listening techno with watery tones and playful melancholy.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "As One Reflections Kirk Degiorgio",
+   "links": {
+    "bandcamp": "https://kirkdegiorgiopresentsasone.bandcamp.com/album/reflections"
+   }
+  },
+  {
+   "id": "salter-one-sun",
+   "tier": "feeling",
+   "artist": "Richard Salter",
+   "title": "One Sun (Spatial Induction Mix)",
+   "release": "",
+   "why": "Heard once, right before Regard on NTS, but the closest 1990s ambient-house match in that whole set.",
+   "evidence": [
+    "DJ tracklists"
+   ],
+   "play": "Richard Salter One Sun Spatial Induction Mix",
+   "links": {
+    "youtube_id": "D7Vw0SsP9J4",
+    "youtube_title": "Richard Salter - One Sun (Spatial Induction Mix) (2002)",
+    "youtube_length": "8:35"
+   }
+  },
+  {
+   "id": "ron-trent-warm",
+   "tier": "feeling",
+   "artist": "Ron Trent presents WARM",
+   "title": "What Do The Stars Say To You",
+   "release": "2022, Night Time Stories",
+   "why": "Deep, relaxing grooves with dreamy atmospherics. Matches the missing soul side.",
+   "evidence": [
+    "Label graph",
+    "Sound match"
+   ],
+   "play": "Ron Trent WARM Cool Water Azymuth",
+   "links": {
+    "bandcamp": "https://rontrent1.bandcamp.com/album/what-do-the-stars-say-to-you",
+    "youtube_id": "Gq5doWULyVY",
+    "youtube_title": "Ron Trent presents WARM - Cool Water feat. Azymuth",
+    "youtube_length": "4:37"
+   }
+  },
+  {
+   "id": "terada-asakusa",
+   "tier": "now",
+   "artist": "Soichi Terada",
+   "title": "Asakusa Light",
+   "release": "2022, Rush Hour",
+   "why": "Crystalline synth pads from another game composer; the reviewer compares it to arcade racing games, the same image used for Mr. YT's Afternoon.",
+   "evidence": [
+    "Sound match",
+    "Fan collections"
+   ],
+   "play": "Soichi Terada Asakusa Light",
+   "links": {
+    "bandcamp": "https://soichiterada.bandcamp.com",
+    "youtube_id": "LmuSivy6bug",
+    "youtube_title": "Soichi Terada - Asakusa Light",
+    "youtube_length": "48:21"
+   }
+  },
+  {
+   "id": "takecha",
+   "tier": "now",
+   "artist": "Takecha",
+   "title": "Deep Soundscapes",
+   "release": "2018, Love Potion",
+   "why": "Tender and softly lit, with a summery swirl of pads. A current Japanese producer very close in palette.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "Takecha Deep Soundscapes",
+   "links": {
+    "youtube_id": "C8Z5BGZ87jc",
+    "youtube_title": "Takecha - Deep Soundscapes (2018) (Full Album)",
+    "youtube_length": "48:44"
+   }
+  },
+  {
+   "id": "atobe-ongaku",
+   "tier": "now",
+   "artist": "Shinichi Atobe",
+   "title": "Ongaku 1",
+   "release": "2024, DDS",
+   "why": "A sunnier, classic deep house turn from a Japanese producer in the Basic Channel lineage. Mr. YT fans own his records.",
+   "evidence": [
+    "Sound match",
+    "Fan collections"
+   ],
+   "play": "Shinichi Atobe Ongaku 1",
+   "links": {
+    "youtube_id": "VeKwHbo-0hc",
+    "youtube_title": "Shinichi Atobe - Ongaku 1",
+    "youtube_length": "7:12"
+   }
+  },
+  {
+   "id": "patrice-scott",
+   "tier": "now",
+   "artist": "Patrice Scott",
+   "title": "Euphonium",
+   "release": "2015, Sistrum",
+   "why": "Modern Detroit deep house with perfect synth washes. Mixmag gave it 10 out of 10.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "Patrice Scott Euphonium Sistrum",
+   "links": {
+    "youtube_id": "Z-z1cnQJ9JE",
+    "youtube_title": "Euphonium LP - Patrice Scott - A2 - Distr5th",
+    "youtube_length": "6:46"
+   }
+  },
+  {
+   "id": "hidden-spheres",
+   "tier": "now",
+   "artist": "Hidden Spheres",
+   "title": "Dreaming",
+   "release": "2026, Smallville",
+   "why": "Played immediately before Afternoon on NTS, and three Mr. YT fans own it.",
+   "evidence": [
+    "DJ tracklists",
+    "Fan collections"
+   ],
+   "play": "Hidden Spheres Dreaming Smallville",
+   "links": {
+    "bandcamp": "https://smallville-records.bandcamp.com/album/smallville-78-hidden-spheres-dreaming",
+    "youtube_id": "syrHz6JNwYQ",
+    "youtube_title": "Hidden Spheres - Dreaming (Smallville)",
+    "youtube_length": "7:25"
+   }
+  },
+  {
+   "id": "traumprinz-life",
+   "tier": "now",
+   "artist": "traumprinz",
+   "title": "life",
+   "release": "all possible worlds",
+   "why": "Five Mr. YT fans own it, and a Traumprinz track sat two places from Afternoon in an NTS set.",
+   "evidence": [
+    "DJ tracklists",
+    "Fan collections"
+   ],
+   "play": "Traumprinz life all possible worlds",
+   "links": {
+    "bandcamp": "https://allpossibleworlds.bandcamp.com/album/life",
+    "youtube_id": "YoutzMbhDEQ",
+    "youtube_title": "traumprinz - psy【all possible worlds】",
+    "youtube_length": "3:46"
+   }
+  },
+  {
+   "id": "chaos-cbd",
+   "tier": "now",
+   "artist": "Chaos In The CBD",
+   "title": "Midnight In Peckham",
+   "release": "2015, Rhythm Section",
+   "why": "Sombre, jazzy deep house with twinkling piano. For the missing soul side; two DJs played them near Mr. YT.",
+   "evidence": [
+    "DJ tracklists",
+    "Sound match"
+   ],
+   "play": "Chaos In The CBD Midnight In Peckham",
+   "links": {
+    "youtube_id": "58vZujx6Amg",
+    "youtube_title": "Chaos In The CBD - Midnight In Peckham Ft. Isaac Aesili",
+    "youtube_length": "7:04"
+   }
+  },
+  {
+   "id": "fka-boursin",
+   "tier": "now",
+   "artist": "fka boursin",
+   "title": "From Space Between",
+   "release": "2026, Scissor & Thread",
+   "why": "Current deep house and ambient that five Mr. YT fans bought recently.",
+   "evidence": [
+    "Fan collections"
+   ],
+   "play": "fka boursin From Space Between",
+   "links": {
+    "bandcamp": "https://fkaboursin.bandcamp.com/album/from-space-between",
+    "youtube_id": "UaJ1HSEbLdw",
+    "youtube_title": "fka boursin – From Space Between",
+    "youtube_length": "14:53"
+   }
+  },
+  {
+   "id": "bartkuhn-needs",
+   "tier": "now",
+   "artist": "Lars Bartkuhn / Needs",
+   "title": "Needs (Not Wants) Retrospective",
+   "release": "Rush Hour",
+   "why": "Soulful, sophisticated 2000s deep house with a jazz musician's harmony.",
+   "evidence": [
+    "Fan collections",
+    "Sound match"
+   ],
+   "play": "Needs Lars Bartkuhn Brother",
+   "links": {
+    "bandcamp": "https://larsbartkuhnmusic.bandcamp.com/album/needs-not-wants-retrospective-part-1",
+    "youtube_id": "X45xb6a_Bjc",
+    "youtube_title": "Needs  -  Brother (Original Vibe)",
+    "youtube_length": "8:45"
+   }
+  },
+  {
+   "id": "r4",
+   "tier": "longshot",
+   "artist": "Namco Sound Team",
+   "title": "R4: Ridge Racer Type 4 soundtrack",
+   "release": "1999",
+   "why": "A racing game score that is effectively jazzy house, from the same year and the same world of game composers.",
+   "evidence": [
+    "Sound match"
+   ],
+   "play": "R4 Ridge Racer Type 4 soundtrack Move Me",
+   "links": {
+    "youtube_id": "re1IjZsUGtU",
+    "youtube_title": "17 - Move Me - R4 / Ridge Racer Type 4 / Direct Audio",
+    "youtube_length": "4:33"
+   }
+  },
+  {
+   "id": "yoshimura-quiet-forest",
+   "tier": "longshot",
+   "artist": "Hiroshi Yoshimura",
+   "title": "Quiet Forest",
+   "release": "",
+   "why": "Pure ambient, no beat. In seven Mr. YT fan collections and six from the Virtual Dreams crowd. Tests whether the listener wants the ambient half without the house.",
+   "evidence": [
+    "Fan collections"
+   ],
+   "play": "Hiroshi Yoshimura Quiet Forest",
+   "links": {
+    "bandcamp": "https://hiroshi-yoshimura.bandcamp.com/album/quiet-forest",
+    "youtube_id": "kGu8xI21VTg",
+    "youtube_title": "Hiroshi Yoshimura - Quiet Forest full album(1998)",
+    "youtube_length": "42:12"
+   }
+  },
+  {
+   "id": "conna-haraway",
+   "tier": "longshot",
+   "artist": "Conna Haraway",
+   "title": "Shifted",
+   "release": "2025, Short Span",
+   "why": "From the label that released Universo. Ambient that edges into techno with pristine chord stabs; darker and dubbier than Mr. YT.",
+   "evidence": [
+    "Sound match",
+    "Fan collections"
+   ],
+   "play": "Conna Haraway Shifted Short Span",
+   "links": {
+    "youtube_id": "la27_l0aShc",
+    "youtube_title": "Conna Haraway - Duration ‐ Shifted EP - [SHORT3] - 2025",
+    "youtube_length": "8:02"
+   }
+  },
+  {
+   "id": "loidis",
+   "tier": "longshot",
+   "artist": "Loidis (Huerco S.)",
+   "title": "From The Toolkit Of Lovers",
+   "release": "2026",
+   "why": "The single most-owned record among Mr. YT's Bandcamp fans, though that may be this year's hype more than a true sound match.",
+   "evidence": [
+    "Fan collections"
+   ],
+   "play": "Loidis From The Toolkit Of Lovers",
+   "links": {
+    "bandcamp": "https://huercosplonk.bandcamp.com/album/from-the-toolkit-of-lovers",
+    "youtube_id": "vCpDpTJdiTQ",
+    "youtube_title": "Loidis - From The Toolkit Of Lovers (Full) [INC-031]",
+    "youtube_length": "1:51:02"
+   }
+  },
+  {
+   "id": "luna-eternelle",
+   "tier": "own",
+   "artist": "Missing Soul (with Ron Trent, Trinidadian Deep)",
+   "title": "Luna Eternelle",
+   "release": "New Discovery Of Old Feelings: Artifacts From The Future (Chapter 2), 2008, Future Vision",
+   "why": "His first appearance on Ron Trent's label, sharing a 12-inch with Trent himself. Four times as many collectors want it as own it.",
+   "evidence": [
+    "Profile",
+    "Discogs dig"
+   ],
+   "play": "Missing Soul (with Ron Trent, Trinidadian Deep) Luna Eternelle",
+   "links": {
+    "discogs": "https://www.discogs.com/release/1559486",
+    "youtube_id": "6GBjIUUKgKQ",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "parallel-9",
+   "tier": "digs",
+   "artist": "Parallel 9",
+   "title": "Technique",
+   "release": "1997, Generations GEN 013",
+   "why": "Same label and year, two catalogue numbers after Brand New Day, and the most wanted record on that label after his. Dubbier and more techno.",
+   "evidence": [
+    "Discogs dig"
+   ],
+   "play": "Parallel 9 Technique",
+   "links": {
+    "discogs": "https://www.discogs.com/release/53731",
+    "youtube_id": "JbFkXlJFRTA",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "prism-fallen-angel",
+   "tier": "digs",
+   "artist": "Prism",
+   "title": "Fallen Angel",
+   "release": "1997, Sublime (Japan)",
+   "why": "Japanese deep house with ambient from the same year. Prism is an alias of Susumu Yokota.",
+   "evidence": [
+    "Discogs dig"
+   ],
+   "play": "Prism Fallen Angel",
+   "links": {
+    "discogs": "https://www.discogs.com/release/150197",
+    "youtube_id": "2RGC2P8Bcpo",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "fukutomi-third",
+   "tier": "digs",
+   "artist": "Yukihiro Fukutomi",
+   "title": "Third",
+   "release": "1995, Wildjumbo (Japan)",
+   "why": "A Japanese deep house album by an artist on the Virtual Dreams II compilation. Ten times as many collectors want it as own it.",
+   "evidence": [
+    "Discogs dig",
+    "Label graph"
+   ],
+   "play": "Yukihiro Fukutomi Third",
+   "links": {
+    "discogs": "https://www.discogs.com/release/255347",
+    "youtube_id": "t1jey1zDxbU",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "karafuto-light-blue",
+   "tier": "digs",
+   "artist": "Karafuto",
+   "title": "Light Blue EP",
+   "release": "1999, Untitled (Japan)",
+   "why": "Japanese melodic deep house, rated 4.55 by collectors. Karafuto is an alias of Fumiya Tanaka.",
+   "evidence": [
+    "Discogs dig"
+   ],
+   "play": "Karafuto Light Blue EP",
+   "links": {
+    "discogs": "https://www.discogs.com/release/52988",
+    "youtube_id": "ZmMSlYUV4WY",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "hoodrum-re-edit",
+   "tier": "digs",
+   "artist": "Hoodrum",
+   "title": "Re-Edit",
+   "release": "1998, Untitled (Japan)",
+   "why": "Japanese deep house with ambient and jazz touches. Eight times as many want it as own it.",
+   "evidence": [
+    "Discogs dig"
+   ],
+   "play": "Hoodrum Re-Edit",
+   "links": {
+    "discogs": "https://www.discogs.com/release/62741",
+    "youtube_id": "8bHoWiNt0go",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "kino-moderno-sync",
+   "tier": "digs",
+   "artist": "Kino-Moderno",
+   "title": "Sync You / Rift",
+   "release": "1993, Scien",
+   "why": "Tagged deep house, downtempo and ambient, the exact combination of Mr. YT's records. A separate search also turned up this early Japanese project.",
+   "evidence": [
+    "Discogs dig",
+    "Sound match"
+   ],
+   "play": "Kino-Moderno Sync You / Rift",
+   "links": {
+    "discogs": "https://www.discogs.com/release/223846",
+    "youtube_id": "CuIZyF_HyVM",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "minimal-vision-2",
+   "tier": "digs",
+   "artist": "Minimal Vision",
+   "title": "Minimal Vision II",
+   "release": "1993, Vibraphone (Italy)",
+   "why": "Blissed-out Italian deep house, wanted by nearly seven times as many collectors as own it.",
+   "evidence": [
+    "Discogs dig"
+   ],
+   "play": "Minimal Vision Minimal Vision II",
+   "links": {
+    "discogs": "https://www.discogs.com/release/203036",
+    "youtube_id": "nP3tyCdroa4",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "heard-sceneries",
+   "tier": "digs",
+   "artist": "Larry Heard",
+   "title": "Sceneries Not Songs, Volume 1",
+   "release": "1994, Black Market International",
+   "why": "Lush, pad-heavy deep and ambient house from the Chicago originator. Rated 4.73.",
+   "evidence": [
+    "Discogs dig",
+    "DJ tracklists"
+   ],
+   "play": "Larry Heard Sceneries Not Songs, Volume 1",
+   "links": {
+    "discogs": "https://www.discogs.com/release/77878",
+    "youtube_id": "GTPwXIxaJEw",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "trent-primitive-arts",
+   "tier": "digs",
+   "artist": "Ron Trent",
+   "title": "Primitive Arts",
+   "release": "1999, Peacefrog",
+   "why": "His influence and later patron at his most balmy. Mr. YT fans own it too.",
+   "evidence": [
+    "Discogs dig",
+    "Fan collections"
+   ],
+   "play": "Ron Trent Primitive Arts",
+   "links": {
+    "discogs": "https://www.discogs.com/release/10754",
+    "youtube_id": "RswgEXV95A0",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "beltran-earth-nightfall",
+   "tier": "digs",
+   "artist": "John Beltran",
+   "title": "Earth & Nightfall",
+   "release": "1995, R&S",
+   "why": "From the same Belgian label family, tagged techno, deep house and ambient.",
+   "evidence": [
+    "Discogs dig",
+    "Fan collections"
+   ],
+   "play": "John Beltran Earth & Nightfall",
+   "links": {
+    "discogs": "https://www.discogs.com/release/12481",
+    "youtube_id": "fPk9dOclk7s",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "leiner-visions",
+   "tier": "digs",
+   "artist": "Robert Leiner",
+   "title": "Visions Of The Past",
+   "release": "1994, Apollo",
+   "why": "The emotive ambient-techno peak of the label that released Southern Paradise. More trance-tinged.",
+   "evidence": [
+    "Discogs dig"
+   ],
+   "play": "Robert Leiner Visions Of The Past",
+   "links": {
+    "discogs": "https://www.discogs.com/release/133994",
+    "youtube_id": "gMBRkR_lD4s",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "ismistik-remain",
+   "tier": "digs",
+   "artist": "Ismistik",
+   "title": "Remain",
+   "release": "1995, Djax-Up-Beats",
+   "why": "An ambient house album from Norway (Bjørn Torske's early project), rated 4.76 by collectors.",
+   "evidence": [
+    "Discogs dig"
+   ],
+   "play": "Ismistik Remain",
+   "links": {
+    "discogs": "https://www.discogs.com/release/27965",
+    "youtube_id": "0HjyKKM-n64",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "derek-carr-warm",
+   "tier": "now",
+   "artist": "Derek Carr",
+   "title": "Warm Machines EP",
+   "release": "2017, Revoke",
+   "why": "A modern record tagged deep techno, ambient and deep house, wanted by six times as many collectors as own it.",
+   "evidence": [
+    "Discogs dig"
+   ],
+   "play": "Derek Carr Warm Machines EP",
+   "links": {
+    "discogs": "https://www.discogs.com/release/9519909",
+    "youtube_id": "S-pu-2akLxo",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "regelbau-rb02",
+   "tier": "now",
+   "artist": "Regelbau",
+   "title": "RB02",
+   "release": "2015, Regelbau",
+   "why": "Modern house tagged deep house and ambient, from the Danish collective. Rated 4.67.",
+   "evidence": [
+    "Discogs dig"
+   ],
+   "play": "Regelbau RB02",
+   "links": {
+    "discogs": "https://www.discogs.com/release/7314624",
+    "youtube_id": "p078koDH7K4",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "ex-terrestrial",
+   "tier": "now",
+   "artist": "Ex-Terrestrial",
+   "title": "Paraworld",
+   "release": "2016, 1080p",
+   "why": "Modern ambient house in a 1990s style. Rated 4.74.",
+   "evidence": [
+    "Discogs dig"
+   ],
+   "play": "Ex-Terrestrial Paraworld",
+   "links": {
+    "discogs": "https://www.discogs.com/release/8179177",
+    "youtube_id": "UEzL-p-vao8",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  },
+  {
+   "id": "pacific-coliseum",
+   "tier": "now",
+   "artist": "Pacific Coliseum",
+   "title": "Ocean City LP",
+   "release": "2017, Coastal Haze",
+   "why": "Balmy modern ambient house. A Pacific Coliseum track was also played right after Souvenir in a DJ mix.",
+   "evidence": [
+    "Discogs dig",
+    "DJ tracklists"
+   ],
+   "play": "Pacific Coliseum Ocean City LP",
+   "links": {
+    "discogs": "https://www.discogs.com/release/10028738",
+    "youtube_id": "GzaqC93TFB0",
+    "youtube_title": "(link taken from the Discogs entry for this release)"
+   }
+  }
+ ]
+}
