@@ -51,6 +51,7 @@ Ratings (`data/feedback/ratings.json`, written by the listening page):
 |---|---|
 | `love` | New to them and they love it. The target. |
 | `like` | New to them and they like it. |
+| `close` | New to them and near what they want, but not quite: the direction is right and something specific is off. The most useful place for a note. |
 | `no` | New to them, not for them. |
 | `knew_like` | Already knew it and like it: the method is on target, but this was not a discovery. |
 | `knew_no` | Already knew it and don't like it: a confident miss. |

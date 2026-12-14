@@ -74,6 +74,11 @@ class SummariseTest(unittest.TestCase):
         self.assertEqual(s["by_agreement"]["2+ methods"]["rated"], 1)
         self.assertEqual(s["by_tier"]["s:a"]["rated"], 3)
 
+    def test_close_counts_as_rated_but_not_a_hit(self):
+        s = recs.summarise([(Path("s.json"), good())], {"s/one": {"rating": "close", "note": "too slow"}})
+        row = s["by_method"]["DJ tracklists"]
+        self.assertEqual((row["close"], row["rated"], row["hit_rate"], row["discovery_rate"]), (1, 1, 0.0, 0.0))
+
     def test_unrated_items_are_ignored(self):
         s = recs.summarise([(Path("s.json"), good())], {})
         self.assertEqual(s["total_rated"], 0)

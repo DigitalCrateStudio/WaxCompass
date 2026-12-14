@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from _common import EXAMPLES, RATINGS, RECS, ROOT  # noqa: E402
 
 LOCK = threading.Lock()
-VALID = {"", "love", "like", "no", "knew_like", "knew_no"}
+VALID = {"", "love", "like", "close", "no", "knew_like", "knew_no"}
 
 
 def load_ratings():

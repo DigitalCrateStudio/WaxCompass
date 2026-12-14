@@ -67,7 +67,7 @@ This opens the listening page at http://127.0.0.1:8791. Before you have any list
 
 - Each seed has a tab; picks are grouped from closest matches to long shots.
 - Each pick has a play button, links to YouTube, Bandcamp or Discogs, one sentence on why it was chosen, and tags for the methods that found it.
-- Rate each pick: **Love it**, **Like it**, **Not for me**, **Knew it, like it**, or **Knew it, not for me**, with an optional note. Ratings save as you click.
+- Rate each pick: **Love it**, **Like it**, **Close, not quite**, **Not for me**, **Knew it, like it**, or **Knew it, not for me**, with an optional note. Ratings save as you click.
 - The **Library** tab collects everything you loved or liked. `python3 scripts/recs.py library` prints the same list as text.
 
 When you have rated some, tell Claude ("I've rated the Mr. YT list"). It works out which methods found your favourites, what your loves and misses have in common, and updates your taste profile. The next round starts from there, and a pick you loved makes a good next seed.
