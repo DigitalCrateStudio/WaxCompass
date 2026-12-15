@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -21,6 +22,10 @@ DATA = Path(os.environ.get("WAXCOMPASS_HOME") or ROOT / "data").expanduser()
 RECS = DATA / "recs"
 FEEDBACK = DATA / "feedback"
 RATINGS = FEEDBACK / "ratings.json"
+REQUESTS = FEEDBACK / "requests.json"   # the dig-from-here queue
+STEERING = DATA / "steering.json"       # settings the next research round obeys
+FOLLOWS = DATA / "follows.json"         # radio shows and labels to keep an eye on
+EXPLORED = RECS / "explore.json"        # finds rated in the Explore panel
 CACHE = DATA / "cache"
 EXAMPLES = ROOT / "examples" / "recs"
 
@@ -31,13 +36,18 @@ BROWSER_UA = (
 )
 
 _last_request = {}
+_throttle_lock = threading.Lock()
 
 
 def _throttle(host, min_interval):
-    wait = _last_request.get(host, 0) + min_interval - time.time()
+    # Reserve the next slot under a lock so parallel threads (the listening
+    # page's server) still keep to the per-host rate.
+    with _throttle_lock:
+        slot = max(time.time(), _last_request.get(host, 0) + min_interval)
+        _last_request[host] = slot
+    wait = slot - time.time()
     if wait > 0:
         time.sleep(wait)
-    _last_request[host] = time.time()
 
 
 def fetch(url, *, source, headers=None, ttl_days=30, min_interval=1.0, retries=2, timeout=30):

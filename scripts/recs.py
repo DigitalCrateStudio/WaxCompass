@@ -6,6 +6,9 @@
   python3 scripts/recs.py feedback [--seed S]   ratings broken down by research method and tier,
                                                 plus every rated item with its note (JSON)
   python3 scripts/recs.py library               the tracks you loved or liked, as a Markdown list
+  python3 scripts/recs.py context               steering, open queue requests and follows (JSON)
+  python3 scripts/recs.py requests [--all]      the dig-from-here queue
+  python3 scripts/recs.py requests --done ID --result "one line"   mark a request done
 
 "feedback" is what Claude reads at the start of a session to learn which research
 methods found the picks you loved and which produced misses.
@@ -15,8 +18,9 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
+from datetime import datetime
 
-from _common import EXAMPLES, RATINGS, RECS, out
+from _common import EXAMPLES, FOLLOWS, RATINGS, RECS, REQUESTS, STEERING, out
 
 RATING_VALUES = ("love", "like", "close", "no", "knew_like", "knew_no")
 POSITIVE = {"love", "like", "knew_like"}
@@ -149,6 +153,40 @@ def library(lists, ratings):
     return "\n".join(lines) or "Nothing rated love or like yet.\n"
 
 
+def read_json(path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+    except json.JSONDecodeError:
+        sys.exit(f"{path} is not valid JSON; fix or remove it")
+
+
+def requests_cmd(a):
+    """List open dig-from-here requests, or mark one done (with a short result)."""
+    q = read_json(REQUESTS, [])
+    if a.done:
+        hit = [r for r in q if r.get("id") == a.done]
+        if not hit:
+            sys.exit(f"no request with id {a.done}")
+        hit[0]["status"] = "done"
+        hit[0]["done"] = datetime.now().isoformat(timespec="seconds")
+        if a.result:
+            hit[0]["result"] = a.result
+        tmp = REQUESTS.with_suffix(".tmp")
+        tmp.write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        tmp.replace(REQUESTS)
+        out(hit[0])
+    else:
+        out([r for r in q if a.all or r.get("status") != "done"])
+
+
+def context():
+    """Everything the page has recorded for the next research round, in one object."""
+    q = read_json(REQUESTS, [])
+    return {"steering": read_json(STEERING, {}),
+            "open_requests": [r for r in q if r.get("status") != "done"],
+            "follows": read_json(FOLLOWS, {"hosts": [], "labels": []})}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -158,7 +196,17 @@ def main():
     f = sub.add_parser("feedback")
     f.add_argument("--seed")
     sub.add_parser("library")
+    r = sub.add_parser("requests", help="the dig-from-here queue")
+    r.add_argument("--all", action="store_true", help="include requests already done")
+    r.add_argument("--done", metavar="ID", help="mark this request done")
+    r.add_argument("--result", help="with --done: one line on what was found (shown on the page)")
+    sub.add_parser("context", help="steering, open requests and follows, for the start of a round")
     a = ap.parse_args()
+
+    if a.cmd == "requests":
+        return requests_cmd(a)
+    if a.cmd == "context":
+        return out(context())
 
     if a.cmd == "validate":
         lists = load_lists(a.seeds or None)

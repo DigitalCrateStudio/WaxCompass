@@ -12,6 +12,8 @@ Ratings are the only ground truth this project has. The point of this skill is t
 1. `python3 scripts/recs.py feedback` gives ratings broken down by research method, by tier and by whether one or several methods agreed, plus every rated item with its note.
 2. Read `data/taste-profile.md`. Create it from the template at the end of this file if it does not exist.
 
+Ratings on the `explore` list (keys `explore/x-...`) are finds the user rated while wandering in the Explore panel or the Following tab. Their evidence names (`Explore: same record`, `Explore: artist`, `Explore: label`, `Explore: DJ sets`, `Explore: following`) show which directions the user enjoys wandering in; their `why` says where each was found. A love there is a strong signal, because the user chose to go that way: consider it as a seed or follow-up.
+
 Rating meanings: `love` and `like` are discoveries. `knew_like` means the method was on target but the pick was not new. `knew_no` is a confident miss. `no` is a first-listen miss. `close` is a near miss: the method found the right neighbourhood but something is off (tempo, production, vocal, mood). Treat it as evidence about direction, not a hit; compare each `close` pick with the loves nearest to it to work out what differs, and ask about it when there is no note. Notes outrank counts: one sentence about why something missed is worth more than ten ratings.
 
 ## 2. Work out what the ratings show

@@ -4,18 +4,18 @@ A music recommendation method run by Claude Code: research a seed the user loves
 
 ## Start of every session
 
-1. Read `data/taste-profile.md` and run `python3 scripts/recs.py feedback` (both may be empty for a new user).
+1. Read `data/taste-profile.md` and run `python3 scripts/recs.py feedback` and `python3 scripts/recs.py context` (all may be empty for a new user).
 2. If there are ratings newer than the profile, use the `dig-feedback` skill before recommending anything.
-3. For new recommendations, use the `dig` skill.
+3. For new recommendations, use the `dig` skill. It obeys the user's steering and works through their dig-from-here queue; if `context` shows open requests, mention them.
 
 ## Layout
 
 - `.claude/skills/dig/` — the research method (`SKILL.md`, `prongs.md`, `sources.md`, `schema.md`).
 - `.claude/skills/dig-feedback/` — turning ratings into a taste profile and a next round.
-- `scripts/` — source tools, standard-library Python 3.9+, each prints JSON: `nts.py`, `mixesdb.py`, `bandcamp_fans.py`, `discogs.py`, `resolve_youtube.py`, `recs.py`. Shared helpers in `_common.py` and `tracklists.py`.
-- `app/` — the listening page (`python3 app/server.py`, http://127.0.0.1:8791).
+- `scripts/` — source tools, standard-library Python 3.9+, each prints JSON: `nts.py`, `mixesdb.py`, `bandcamp_fans.py`, `discogs.py`, `resolve_youtube.py`, `explore.py` (the page's live lookups), `recs.py`. Shared helpers in `_common.py` and `tracklists.py`.
+- `app/` — the listening page (`python3 app/server.py`, http://127.0.0.1:8791): `server.py`, `index.html`, `app.js`, `app.css`. Besides rating, the user explores around picks live, follows shows and labels, sets steering and queues dig requests there.
 - `examples/recs/` — two complete example lists, shown in the page when the user has none.
-- `data/` — the user's own data, git-ignored: `recs/`, `feedback/ratings.json`, `taste-profile.md`, `research/`, `cache/`. Can be relocated with `WAXCOMPASS_HOME`.
+- `data/` — the user's own data, git-ignored: `recs/` (including `explore.json`, finds rated while exploring), `feedback/ratings.json`, `feedback/requests.json` (the queue), `steering.json`, `follows.json`, `taste-profile.md`, `research/`, `cache/`. Can be relocated with `WAXCOMPASS_HOME`.
 - `tests/` — `python3 -m unittest discover -s tests` (offline).
 
 ## Rules

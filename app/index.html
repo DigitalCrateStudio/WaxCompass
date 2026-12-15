@@ -4,51 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WaxCompass</title>
-<style>
-:root{--bg:#f6f3ee;--card:#fffdf9;--ink:#1e1b18;--mute:#6f675e;--line:#e2dbd0;--accent:#b4472b;--love:#b4472b;--like:#3d7a57;--no:#6f675e;--knew:#40618f;--close:#a8741a;--chip:#efe9df}
-@media (prefers-color-scheme:dark){:root{--bg:#171513;--card:#211e1b;--ink:#efe9e0;--mute:#a1978a;--line:#35302a;--accent:#e58a6c;--love:#e58a6c;--like:#7fc09a;--no:#a1978a;--knew:#8fb0e0;--close:#d9a54a;--chip:#2c2824}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
-.wrap{max-width:860px;margin:0 auto}
-h1{font:600 20px/1.2 Georgia,serif;margin:0 0 8px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
-.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mute)}
-.bar label{cursor:pointer}
-main{padding:16px}
-.seed{color:var(--mute);margin:0 0 4px;font-size:14px}
-h2{font:600 17px/1.3 Georgia,serif;margin:28px 0 2px}
-.tierdesc{color:var(--mute);font-size:13px;margin:0 0 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 12px}
-.card.rated{opacity:.72}
-.top{display:flex;gap:12px;align-items:flex-start}
-.play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
-.play.none{background:var(--chip);color:var(--mute);cursor:default}
-.what{flex:1;min-width:0}
-.artist{font-weight:600}
-.title{color:var(--ink)}
-.rel{color:var(--mute);font-size:13px}
-.why{margin:8px 0 6px;font-size:14px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.chip{background:var(--chip);border-radius:6px;padding:2px 8px;font-size:12px;color:var(--mute)}
-.chip.n{color:var(--ink);font-weight:600}
-.links{font-size:13px;display:flex;gap:12px;flex-wrap:wrap;margin:6px 0}
-.links a{color:var(--accent)}
-.player{margin:10px 0 4px;aspect-ratio:16/9;width:100%;border:0;border-radius:8px;background:#000}
-.vt{font-size:12px;color:var(--mute);margin:0 0 6px}
-.rate{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.rate button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
-.rate button.on[data-r=love]{background:var(--love);border-color:var(--love);color:#fff}
-.rate button.on[data-r=like]{background:var(--like);border-color:var(--like);color:#fff}
-.rate button.on[data-r=close]{background:var(--close);border-color:var(--close);color:#fff}
-.rate button.on[data-r=no]{background:var(--no);border-color:var(--no);color:#fff}
-.rate button.on[data-r=knew_like]{background:var(--knew);border-color:var(--knew);color:#fff}
-.rate button.on[data-r=knew_no]{background:var(--no);border-color:var(--knew);color:#fff}
-.note{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);padding:6px 8px;font:inherit;font-size:13px}
-.empty{color:var(--mute);padding:40px 0;text-align:center}
-</style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header><div class="wrap">
@@ -56,99 +12,11 @@ h2{font:600 17px/1.3 Georgia,serif;margin:28px 0 2px}
   <div class="tabs" id="tabs"></div>
   <div class="bar">
     <span id="progress"></span>
-    <label><input type="checkbox" id="unrated"> Hide rated</label>
-    <span>Ratings save automatically on this computer</span>
+    <label id="hidebox"><input type="checkbox" id="unrated"> Hide rated</label>
+    <span>Everything saves automatically on this computer</span>
   </div>
 </div></header>
 <main><div class="wrap" id="list"></div></main>
-<script>
-const RATES=[["love","Love it"],["like","Like it"],["close","Close, not quite"],["no","Not for me"],["knew_like","Knew it, like it"],["knew_no","Knew it, not for me"]];
-let seeds=[],ratings={},cur=0,playing=null;
-const $=(s,e=document)=>e.querySelector(s);
-const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
-async function load(){
-  [seeds,ratings]=await Promise.all([fetch("/api/recs").then(r=>r.json()),fetch("/api/ratings").then(r=>r.json())]);
-  try{const s=localStorage.getItem("seed");const i=seeds.findIndex(x=>x.file===s);if(s==="__library")cur=-1;else if(i>=0)cur=i}catch(e){}
-  render();
-}
-async function save(seed,it,patch){
-  const body={seed:seed.file,id:it.id,artist:it.artist,title:it.title,tier:it.tier,evidence:it.evidence||[],...patch};
-  ratings=await fetch("/api/rate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json());
-}
-function render(){
-  const tabs=$("#tabs");tabs.replaceChildren();
-  seeds.forEach((s,i)=>{const b=el("button","tab"+(i===cur?" on":""),s.seed.name);b.onclick=()=>{cur=i;try{localStorage.setItem("seed",s.file)}catch(e){}render()};tabs.append(b)});
-  const lib=el("button","tab"+(cur===-1?" on":""),"★ Library");lib.onclick=()=>{cur=-1;try{localStorage.setItem("seed","__library")}catch(e){}render()};tabs.append(lib);
-  playing=null;
-  const list=$("#list");list.replaceChildren();
-  if(cur===-1){library(list);return}
-  const seed=seeds[cur];if(!seed){list.append(el("p","empty","No recommendation files found in recs/."));return}
-  const hide=$("#unrated").checked;
-  const done=seed.items.filter(it=>(ratings[seed.file+"/"+it.id]||{}).rating).length;
-  $("#progress").textContent=done+" of "+seed.items.length+" rated";
-  if(seed.example)list.append(el("p","seed","These are bundled examples. Ask Claude for recommendations (/dig <artist or track>) to create your own lists."));
-  list.append(el("p","seed",seed.seed.description||""));
-  for(const tier of seed.tiers){
-    const items=seed.items.filter(it=>it.tier===tier.id&&!(hide&&(ratings[seed.file+"/"+it.id]||{}).rating));
-    if(!items.length)continue;
-    list.append(el("h2",null,tier.name),el("p","tierdesc",tier.description||""));
-    items.forEach(it=>list.append(card(seed,it)));
-  }
-}
-function library(list){
-  const groups=[["love","Loved"],["like","Liked"],["knew_like","Already knew and like"]];let n=0;
-  for(const [v,name] of groups){
-    const rows=[];seeds.forEach(s=>s.items.forEach(it=>{if((ratings[s.file+"/"+it.id]||{}).rating===v)rows.push([s,it])}));
-    if(!rows.length)continue;n+=rows.length;
-    list.append(el("h2",null,name+" ("+rows.length+")"));
-    rows.forEach(([s,it])=>{const c=card(s,it);c.classList.remove("rated");c.querySelector(".what").append(el("div","rel","From the "+s.seed.name+" list"));list.append(c)});
-  }
-  $("#progress").textContent=n+" saved";
-  if(!n)list.append(el("p","empty","Nothing here yet. Tracks you rate Love it, Like it or Knew it, like it are collected here."));
-}
-function card(seed,it){
-  const key=seed.file+"/"+it.id,r=ratings[key]||{},L=it.links||{};
-  const c=el("div","card"+(r.rating?" rated":""));
-  const top=el("div","top");
-  const play=el("button","play"+(L.youtube_id?"":" none"),L.youtube_id?"▶":"–");
-  play.title=L.youtube_id?"Play here":"No embedded video; use the links";
-  const what=el("div","what");
-  const h=el("div");h.append(el("span","artist",it.artist),document.createTextNode(" — "),el("span","title",it.title));
-  what.append(h);
-  if(it.release)what.append(el("div","rel",it.release));
-  top.append(play,what);c.append(top);
-  if(it.why)c.append(el("div","why",it.why));
-  if(it.evidence&&it.evidence.length){const ch=el("div","chips");
-    if(it.evidence.length>1)ch.append(el("span","chip n",it.evidence.length+" methods agree"));
-    it.evidence.forEach(e=>ch.append(el("span","chip",e)));c.append(ch)}
-  const slot=el("div");c.append(slot);
-  play.onclick=()=>{if(!L.youtube_id)return;
-    if(slot.firstChild){slot.replaceChildren();play.textContent="▶";playing=null;return}
-    if(playing){playing.slot.replaceChildren();playing.play.textContent="▶"}
-    playing={slot,play};
-    const f=el("iframe","player");f.src="https://www.youtube-nocookie.com/embed/"+L.youtube_id+"?autoplay=1";
-    f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;
-    slot.append(f);if(L.youtube_title)slot.append(el("p","vt","Playing: "+L.youtube_title+(L.youtube_length?" ("+L.youtube_length+")":"")+". If it won't play here, use the YouTube link."));
-    play.textContent="■"};
-  const links=el("div","links");
-  const add=(t,u)=>{if(!u)return;const a=el("a",null,t);a.href=u;a.target="_blank";a.rel="noopener";links.append(a)};
-  add("YouTube",L.youtube_id?"https://www.youtube.com/watch?v="+L.youtube_id:null);
-  add("Search YouTube","https://www.youtube.com/results?search_query="+encodeURIComponent(it.play||it.artist+" "+it.title));
-  add("Bandcamp",L.bandcamp);add("Discogs",L.discogs);add(L.url_label||"Link",L.url);
-  c.append(links);
-  const rate=el("div","rate");
-  RATES.forEach(([v,t])=>{const b=el("button",r.rating===v?"on":"",t);b.dataset.r=v;
-    b.onclick=async()=>{const nv=(ratings[key]||{}).rating===v?"":v;await save(seed,it,{rating:nv});
-      [...rate.children].forEach(x=>x.classList.toggle("on",x.dataset.r===nv));
-      const n=seed.items.filter(i=>(ratings[seed.file+"/"+i.id]||{}).rating).length;
-      if(cur!==-1)$("#progress").textContent=n+" of "+seed.items.length+" rated"};rate.append(b)});
-  c.append(rate);
-  const note=el("input","note");note.placeholder="Optional note: what you liked or didn't";note.value=r.note||"";
-  note.onchange=()=>save(seed,it,{note:note.value});c.append(note);
-  return c;
-}
-$("#unrated").onchange=render;
-load();
-</script>
+<script src="app.js"></script>
 </body>
 </html>

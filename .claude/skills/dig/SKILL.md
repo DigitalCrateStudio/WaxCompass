@@ -12,13 +12,32 @@ All personal data lives in `data/` (git-ignored): `data/recs/<seed>.json`, `data
 
 ## 0. Before researching
 
-1. Read `data/taste-profile.md` if it exists, and run `python3 scripts/recs.py feedback`. The profile says what this user likes, what to avoid, which prongs have worked for them, and any standing preferences (for example which model to use for subagents). Follow it.
+1. Read `data/taste-profile.md` if it exists, and run `python3 scripts/recs.py feedback` and `python3 scripts/recs.py context`. The profile says what this user likes, what to avoid, which prongs have worked for them, and any standing preferences (for example which model to use for subagents). Follow it.
+   `context` returns what the user set on the listening page:
+   - **`steering`** (from the Steer & queue tab) overrides your own judgement where it speaks: `max_have` caps Discogs owners per pick, `year_from`/`year_to` bound the era, `beats` (`beats`, `mixed`, `beatless`), `modern` (`less`, `some`, `more`) sets how much post-2012 music to include, `round_size` is the number of picks, and `more_of`/`less_of` are the user's own words. Pass the steering to every subagent and mention in the report where you could not honour it.
+   - **`open_requests`**: if the user asked to work through the queue, or ran `/dig` with no seed, follow "Working through the queue" below instead of steps 1 to 6.
+   - **`follows`**: radio shows and labels the user follows. In every round, also scan the newest episodes of followed shows (`python3 scripts/explore.py host SLUG`) and the newest records on followed labels (`python3 scripts/explore.py newest NAME_OR_ID`) for anything matching the seed, and treat a hit there as tracklist or label evidence.
 2. Settle the seed. If the name is ambiguous, ask which one. For a single track, name the exact recording.
 3. Ask one question if it isn't already answered: **what is it about this seed that you love?** Offer three or four concrete candidate qualities to pick from (voice, rhythm, mood, texture, era) and allow more than one. Ask too whether there is anything about it they do *not* care for. Score candidates against the answer, not against mere relatedness: "more jazz" is a miss for someone who loves a jazz track for its melody.
 4. Pick a depth, from the argument or by asking only if it matters:
    - **quick**: no subagents. You run the tracklist prong and one other yourself. About 15 picks.
    - **standard** (default): profile, then four prongs as parallel subagents, then verification. About 40 picks.
    - **deep**: all prongs including a Discogs dig, plus verification. 60 or more picks. Tell the user this uses a lot of tokens before starting.
+
+## Working through the queue
+
+The listening page's "Dig from here" menus add requests to `data/feedback/requests.json` (`python3 scripts/recs.py requests` lists the open ones). Each has a `type`, the pick it came from (`seed`, `item_id`, `artist`, `title`) or a `target` (a label or show name and URL), and often a `note` in the user's words: the note says what to follow, so read it first.
+
+| type | what to do |
+|---|---|
+| `more` | A small dig (quick depth, about 10 picks) seeded from that one track, aimed at the quality in the note. Tracklists and the record's own label first. |
+| `artist` | Everything around the artist: every alias and group, remixes and remixers, collaborators, the deep catalogue sorted by want/have. About 10 picks, not the records already shown. |
+| `label` | The label's whole catalogue and its sister labels, the producers on it and what else they made. About 10 picks. |
+| `host` | Read the show's recent episodes in full (`explore.py host`, plus `data/research/round2/nts_episodes.py show SLUG N` for more) and pull what fits the taste profile. About 10 picks. |
+| `less` | No research. Record the pick and the note under "Go easy on" in the taste profile and apply it from now on. |
+| `seed` | Treat it as a new seed and run the full method. |
+
+Add the picks to the list the request came from (its `seed` field, or `explore` for finds from the Explore panel, in which case use the most relevant seed list) in one new tier per request, named after it, for example "From your queue: more like Distance – Sentiment". Verify and resolve videos as in steps 4 and 5. Then mark each request done with one line saying what you added, which the page shows: `python3 scripts/recs.py requests --done ID --result "8 picks in Mr. YT: From your queue"`.
 
 ## 1. Profile the seed
 

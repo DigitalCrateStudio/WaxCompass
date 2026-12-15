@@ -51,6 +51,21 @@ python3 scripts/discogs.py verify --artist A --track T [--release R] [--year Y] 
 - `release` includes the `videos` list: YouTube links chosen by Discogs contributors, more reliable than a search result.
 - `verify` returns `confirmed`, `release found, track not in tracklist` or `not found`, with the matched release and a matching video if one is listed.
 
+## Live neighbourhoods: `explore.py`
+
+The listening page's Explore panel calls this; it is also handy in research. Output is a "view": a title and a list of finds with have/want counts, a context line and a video where Discogs lists one.
+
+```
+python3 scripts/explore.py record RELEASE_ID          # every track on a release, with matching videos
+python3 scripts/explore.py artist RELEASE_ID|NAME     # artist + aliases + groups, most wanted first
+python3 scripts/explore.py label RELEASE_ID|NAME      # label catalogue, most wanted first (exact label id via the release)
+python3 scripts/explore.py sets "ARTIST" "TITLE"      # NTS + MixesDB sets that played it, 2 tracks either side
+python3 scripts/explore.py host NTS_SLUG              # a show's 3 newest episodes, full tracklists
+python3 scripts/explore.py newest LABEL_NAME|ID       # a label's newest records
+```
+
+`artist` and `label` use the exact-id listings (`/artists/{id}/releases`, `/labels/{id}/releases`), which carry community have/want counts, so they never mix up two artists with one name the way a name search does. Prefer a numeric label id when the name is ambiguous (`BPM (16)` vs the Japanese BPM, id 1817225).
+
 ## MusicBrainz (no tool; no token needed)
 
 `https://musicbrainz.org/ws/2/artist/?query=NAME&fmt=json`, then `/ws/2/artist/MBID?inc=aliases+artist-rels+release-groups&fmt=json`, `/ws/2/label/MBID?inc=releases&fmt=json`, `/ws/2/recording/?query=…&fmt=json`. Send a descriptive User-Agent and at most one request a second. Good for identity, aliases, label catalogues and verification when there is no Discogs token; it has no style tags or demand counts.
@@ -73,5 +88,8 @@ A limited budget shared by every agent in the session; eight parallel agents exh
 python3 scripts/recs.py validate [SEED ...]
 python3 scripts/recs.py list
 python3 scripts/recs.py feedback [--seed S]
+python3 scripts/recs.py context                       # steering, open queue requests, follows
+python3 scripts/recs.py requests [--all]              # the dig-from-here queue
+python3 scripts/recs.py requests --done ID --result "what you added"
 python3 scripts/recs.py library
 ```

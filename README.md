@@ -70,6 +70,37 @@ This opens the listening page at http://127.0.0.1:8791. Before you have any list
 - Rate each pick: **Love it**, **Like it**, **Close, not quite**, **Not for me**, **Knew it, like it**, or **Knew it, not for me**, with an optional note. Ratings save as you click.
 - The **Library** tab collects everything you loved or liked. `python3 scripts/recs.py library` prints the same list as text.
 
+### Exploring around a pick
+
+Every pick has an **Explore around this** button. It opens a side panel that looks things up live, with four views:
+
+- **Same record**: every track on the release, so you can hear the B-side or the other mix.
+- **Artist**: the artist's records, and their aliases' and groups', most wanted on Discogs first.
+- **Label**: the label's records, most wanted first.
+- **DJ sets**: NTS and MixesDB sets that played the track, and what came either side of it. The first look can take up to a minute.
+
+Each find can be played (a video is looked up if Discogs doesn't list one) and rated. Anything you rate is saved to an **Explored** tab, so Claude can learn from where you wander. **Explore from here** moves the panel to that find, and a trail at the top takes you back. The Artist, Label and Same record views need a Discogs token.
+
+### Following shows and labels
+
+The **Following** tab lists radio shows and labels you follow. **Latest episodes** shows a show's newest tracklists; **Newest** and **Most wanted** show a label's records. Follow more from the Explore panel: the DJ sets view has a Follow button for each show, and the Label view has one for the label. Only NTS shows can be followed for now.
+
+### Steering the next round, and the queue
+
+The **Steer & queue** tab holds settings Claude follows in the next research round:
+- how obscure (a cap on Discogs owners)
+- the era
+- beats or beatless
+- how much music from after about 2012
+- the number of picks
+- free text for "more of" and "less of"
+
+The owner and year limits can also filter the Explore panel.
+
+**Dig from here** on any pick queues a request: more like this, dig deeper into this artist, dig through this label, or less like this. Add a note saying what about it. Next time, ask Claude to "work through my queue" (or run `/dig` with no seed). It researches each request, adds the results to the list the request came from, and marks it done. You can see what it found in the same tab.
+
+### Teaching it
+
 When you have rated some, tell Claude ("I've rated the Mr. YT list"). It works out which methods found your favourites, what your loves and misses have in common, and updates your taste profile. The next round starts from there, and a pick you loved makes a good next seed.
 
 ## Your data
@@ -79,7 +110,11 @@ Everything personal lives in `data/`, which git ignores, so it is never committe
 ```
 data/
   recs/<seed>.json        your recommendation lists
+  recs/explore.json       finds you rated while exploring
   feedback/ratings.json   your ratings and notes
+  feedback/requests.json  your dig-from-here queue
+  steering.json           your steering settings
+  follows.json            the shows and labels you follow
   taste-profile.md        what Claude has learned about your taste
   research/               notes and candidates held for later rounds
   cache/                  saved responses from the sources
@@ -87,7 +122,7 @@ data/
 
 To keep it somewhere else (a synced folder, say), set `WAXCOMPASS_HOME` to that path. To start over, delete the folder. To move to another computer, copy it.
 
-The listening page runs only on your machine and accepts connections only from it. Nothing is sent anywhere except the lookups the research itself makes (to NTS, MixesDB, Bandcamp, Discogs, MusicBrainz, YouTube and web search), which contain the seed and candidate names, not anything about you.
+The listening page runs only on your machine and accepts connections only from it. Nothing is sent anywhere except the lookups the research and the Explore panel make (to NTS, MixesDB, Bandcamp, Discogs, MusicBrainz, YouTube and web search), which contain the seed and candidate names, not anything about you.
 
 ## Optional: Discogs token
 
@@ -114,7 +149,8 @@ Each is a small standalone script that prints JSON, so you can use them without 
 | `scripts/bandcamp_fans.py` | Tallies what a release's Bandcamp supporters also own |
 | `scripts/discogs.py` | Artist and alias lookup, label catalogues, style searches ranked by demand, release details, verification |
 | `scripts/resolve_youtube.py` | Finds a playable video for each pick in a list |
-| `scripts/recs.py` | Validates lists, summarises feedback by method, exports your library |
+| `scripts/explore.py` | The listening page's live lookups: a record's tracks, an artist's or label's records, the DJ sets around a track, a show's latest episodes |
+| `scripts/recs.py` | Validates lists, summarises feedback by method, exports your library, lists your queue and steering |
 
 ## Limits and manners
 

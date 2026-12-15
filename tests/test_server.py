@@ -46,7 +46,7 @@ class ServerTest(unittest.TestCase):
     def test_shows_examples_when_user_has_no_lists(self):
         lists = call("/api/recs")
         self.assertTrue(lists)
-        self.assertTrue(all(x["example"] for x in lists))
+        self.assertTrue(all(x["example"] for x in lists if x["file"] != "explore"))
 
     def test_rating_round_trip_persists_to_disk(self):
         call("/api/rate", {"seed": "s", "id": "one", "rating": "love", "note": "great", "evidence": ["DJ tracklists"]})
@@ -56,7 +56,7 @@ class ServerTest(unittest.TestCase):
         self.assertIn("updated", saved["s/one"])
         # Clearing both the rating and the note removes the entry.
         after = call("/api/rate", {"seed": "s", "id": "one", "rating": "", "note": ""})
-        self.assertNotIn("s/one", after)
+        self.assertNotIn("s/one", after["ratings"])
 
     def test_rejects_unknown_rating_and_foreign_origin(self):
         with self.assertRaises(urllib.error.HTTPError) as e:
@@ -65,6 +65,66 @@ class ServerTest(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as e:
             call("/api/rate", {"seed": "s", "id": "x", "rating": "love"}, {"Origin": "https://example.com"})
         self.assertEqual(e.exception.code, 403)
+
+    def test_serves_page_assets(self):
+        for path in ("/", "/app.js", "/app.css"):
+            with urllib.request.urlopen(BASE + path, timeout=5) as r:
+                self.assertEqual(r.status, 200, path)
+
+    def test_rating_an_explored_find_adds_it_to_the_explore_list(self):
+        find = {"artist": "Ronin", "title": "Distant Bar", "release": "Distant Bar", "year": 2000,
+                "label": "Placktown Sounds", "discogs": "https://www.discogs.com/release/10324",
+                "youtube_id": "QLoNe9OyXXA", "context": "right after Dino Pacifici", "kind": "sets",
+                "from": "Trumpet Thing – Need You"}
+        r = call("/api/rate", {"seed": "explore", "id": "new", "rating": "love", "item": find})
+        iid = r["id"]
+        self.assertTrue(iid.startswith("x-ronin-distant-bar"))
+        self.assertEqual(r["ratings"]["explore/" + iid]["rating"], "love")
+        lists = {d["file"]: d for d in call("/api/recs")}
+        item = lists["explore"]["items"][0]
+        self.assertEqual((item["tier"], item["evidence"]), ("sets", ["Explore: DJ sets"]))
+        self.assertEqual(item["links"]["youtube_id"], "QLoNe9OyXXA")
+        self.assertIn("explored from", item["why"])
+        # Rating the same find again reuses the item rather than adding a copy.
+        again = call("/api/rate", {"seed": "explore", "id": "new", "rating": "like", "item": find})
+        self.assertEqual(again["id"], iid)
+        self.assertEqual(len({d["file"]: d for d in call("/api/recs")}["explore"]["items"]), 1)
+        # A script URL in a link field is dropped.
+        bad = dict(find, title="Other", discogs="javascript:alert(1)", set_url="javascript:x")
+        bid = call("/api/rate", {"seed": "explore", "id": "new", "rating": "no", "item": bad})["id"]
+        item = next(i for i in {d["file"]: d for d in call("/api/recs")}["explore"]["items"] if i["id"] == bid)
+        self.assertNotIn("discogs", item["links"])
+        self.assertNotIn("url", item["links"])
+
+    def test_request_queue(self):
+        q = call("/api/requests", {"action": "add", "request": {"type": "more", "seed": "s", "item_id": "one",
+                                                                 "artist": "A", "title": "T", "note": "the pads"}})
+        self.assertEqual((q[-1]["type"], q[-1]["status"], q[-1]["note"]), ("more", "open", "the pads"))
+        q = call("/api/requests", {"action": "remove", "id": q[-1]["id"]})
+        self.assertFalse([x for x in q if x.get("artist") == "A"])
+        with self.assertRaises(urllib.error.HTTPError) as e:
+            call("/api/requests", {"action": "add", "request": {"type": "delete-everything"}})
+        self.assertEqual(e.exception.code, 400)
+
+    def test_follows(self):
+        f = call("/api/follows", {"action": "add", "follow": {"type": "host", "name": "Show", "nts": "some-show"}})
+        self.assertEqual(f["hosts"][0]["url"], "https://www.nts.live/shows/some-show")
+        f = call("/api/follows", {"action": "add", "follow": {"type": "label", "name": "Lab", "discogs_id": 7}})
+        self.assertEqual(f["labels"][0]["discogs_id"], 7)
+        f = call("/api/follows", {"action": "remove", "follow": {"type": "host", "name": "Show", "nts": "some-show"}})
+        self.assertEqual(f["hosts"], [])
+        with self.assertRaises(urllib.error.HTTPError):
+            call("/api/follows", {"action": "add", "follow": {"type": "host", "name": "x", "nts": "../../etc"}})
+        self.assertEqual(len(call("/api/state")["follows"]["labels"]), 1)
+
+    def test_steering(self):
+        s = call("/api/steering", {"steering": {"max_have": "300", "year_from": 1990, "beats": "beats",
+                                                "more_of": "dreamy mixes", "filter_explore": True, "junk": 1}})
+        self.assertEqual((s["max_have"], s["year_from"], s["beats"], s["filter_explore"]), (300, 1990, "beats", True))
+        self.assertNotIn("junk", s)
+        self.assertEqual(call("/api/state")["steering"]["more_of"], "dreamy mixes")
+        with self.assertRaises(urllib.error.HTTPError):
+            call("/api/steering", {"steering": {"max_have": "lots"}})
 
 
 if __name__ == "__main__":
