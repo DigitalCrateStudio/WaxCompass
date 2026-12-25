@@ -76,7 +76,7 @@ This opens the listening page at http://localhost:8791. Before you have any list
 
 The **Needle drop** tab flips through your unheard picks like a crate in a shop: a stretch from the middle of each record, then on to the next. Choose a list, how long to play each one, and whether to hide the names until you rate, so that you judge only the sound.
 
-Keys: `1` to `6` rate, `→` next, `←` back, `space` keep playing, `S` set aside. Records you set aside wait at the top of the **Library** tab until you rate them. Moving on without rating isn't counted as a miss.
+Keys: `1` to `6` rate, `→` next, `←` back, `space` keep playing, `S` set aside, `N` write a comment. The countdown waits while you type. Records you set aside wait at the top of the **Library** tab until you rate them. Moving on without rating isn't counted as a miss.
 
 ### Exploring around a pick
 
