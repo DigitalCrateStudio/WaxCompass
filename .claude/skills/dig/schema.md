@@ -43,7 +43,7 @@ Rules:
 - **`why`** is one sentence a listener can check: who played it, who owns it, what a reviewer said. No "similar to".
 - **`evidence`** lists the research methods that found the pick, using the same names every time, because feedback is tallied by these names: `DJ tracklists`, `Fan collections`, `Label graph`, `Sound match`, `Mechanics`, `Discogs dig`, `Profile`, `Curators`, `Scene graph`. Items the listening page adds to `explore.json` use `Explore: same record`, `Explore: artist`, `Explore: label`, `Explore: DJ sets` and `Explore: following`. Two or more entries show an "N methods agree" badge.
 - **`play`** is the YouTube search query used to find a playable video: artist plus one specific track. Make it more specific when the first result is wrong.
-- **`links`**: `youtube_id` is filled in by `scripts/resolve_youtube.py` or copied from a Discogs release's video list. `youtube_skip: true` marks an item whose search results were all wrong, so the resolver leaves it alone and the page shows a search link. All other links must be https URLs you actually saw. Omit what you don't have.
+- **`links`**: `youtube_id` is filled in by `scripts/resolve_youtube.py` or copied from a Discogs release's video list. `youtube_skip: true` marks an item with no sure match, so the resolver leaves it alone unless run with `--gaps`; `youtube_maybe` holds the likely videos the page offers instead, `youtube_blocked` the ids that won't play on the page, and `youtube_start` the second a track begins at inside an upload of the whole record. All other links must be https URLs you actually saw. Omit what you don't have.
 
 Ratings (`data/feedback/ratings.json`, written by the listening page):
 
@@ -56,11 +56,12 @@ Ratings (`data/feedback/ratings.json`, written by the listening page):
 | `knew_like` | Already knew it and like it: the method is on target, but this was not a discovery. |
 | `knew_no` | Already knew it and don't like it: a confident miss. |
 
-Each entry may also have a free-text `note`.
+Each entry may also have a free-text `note`. `tags` lists the one-tap reasons the user chose (such as "great atmosphere" or "a bit plain"), and `blind: true` means the artist and title were hidden when they rated it.
 
 ## Other files the listening page writes
 
 - **`data/recs/explore.json`**: an ordinary list (seed name "Explored") holding finds the user rated in the Explore panel or the Following tab. Item ids start with `x-`; tiers are `record`, `artist`, `label`, `sets`, `host`, `newest`; `why` says where the find was and which pick the exploring started from. Do not add researched picks to it.
+- **`data/feedback/crate.json`**: needle drop's memory, `{"<seed>/<id>": {heard, aside}}` with timestamps. `aside` marks a pick set aside to hear in full.
 - **`data/feedback/requests.json`**: the dig-from-here queue, a list of `{id, type, seed, item_id, artist, title, target, target_url, note, created, status, done, result}`. `type` is `more`, `artist`, `label`, `host`, `less` or `seed`; `status` is `open` or `done`. Change it only with `recs.py requests --done`.
 - **`data/steering.json`**: `{max_have, year_from, year_to, beats, modern, round_size, more_of, less_of, filter_explore, updated}`; every key is optional.
 - **`data/follows.json`**: `{hosts: [{name, nts, url, why}], labels: [{name, discogs_id, why}]}`.

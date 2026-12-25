@@ -6,6 +6,10 @@ const DIGS=[["more","More like this"],["artist","Dig deeper into this artist"],[
 const DIG_NAME={more:"More like this",artist:"Dig deeper into this artist",label:"Dig through this label",host:"Dig through this radio show",less:"Less like this",seed:"Use as a new seed"};
 const VIEWS=[["record","Same record"],["artist","Artist"],["label","Label"],["sets","DJ sets"]];
 const EXPLORED="explore";
+// One-tap reasons, offered once a pick is rated. Claude reads these, so keep the wording steady.
+const PRAISE=["great atmosphere","beautiful melody","warm sound","great groove","lovely voice"];
+const GRIPES=["a bit plain","solid, not amazing","too funky","too jazzy","too hard","too cold","too busy","not enough beat","wrong mood"];
+const REASONS={love:PRAISE,like:[...PRAISE,...GRIPES],close:[...PRAISE,...GRIPES],no:GRIPES,knew_like:PRAISE,knew_no:GRIPES};
 let seeds=[],ratings={},state={requests:[],follows:{hosts:[],labels:[]},steering:{},discogs:false},cur=0,playing=null;
 const $=(s,e=document)=>e.querySelector(s);
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
@@ -19,7 +23,7 @@ async function post(path,body){
 async function load(){
   [seeds,ratings,state]=await Promise.all(["/api/recs","/api/ratings","/api/state"].map(u=>fetch(u).then(r=>r.json())));
   const s=store.get("seed");const i=seeds.findIndex(x=>x.file===s);
-  if(["__library","__following","__steer"].includes(s))cur=s;else if(i>=0)cur=i;
+  if(["__drop","__library","__following","__steer"].includes(s))cur=s;else if(i>=0)cur=i;
   render();
 }
 async function reloadSeeds(){seeds=await fetch("/api/recs").then(r=>r.json())}
@@ -31,21 +35,108 @@ async function save(seedFile,it,patch){
 }
 
 // ---------------------------------------------------------------- player (one at a time, anywhere)
-function stopPlaying(){if(playing){playing.slot.replaceChildren();playing.btn.textContent="▶";playing=null}}
-function playInto(slot,btn,id,title,length){
+let ytReady=null;
+function youtubeApi(){
+  return ytReady=ytReady||new Promise(ok=>{
+    if(window.YT&&YT.Player)return ok(true);
+    window.onYouTubeIframeAPIReady=()=>ok(true);
+    const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=()=>ok(false);document.head.append(t);
+    setTimeout(()=>ok(!!(window.YT&&YT.Player)),6000)});
+}
+// A player that says when YouTube refuses a video (deleted, or not allowed on other sites).
+function makePlayer(host,id,{start=0,onPlaying,onRefused,onEnded}={}){
+  let p=null,ready=false,dead=false,want={id,start};
+  const mount=el("div");host.replaceChildren(mount);
+  youtubeApi().then(ok=>{
+    if(dead)return;
+    if(!ok){const f=el("iframe");f.src="https://www.youtube-nocookie.com/embed/"+want.id+"?autoplay=1&start="+want.start;
+      f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;host.replaceChildren(f);return}
+    const first=want;
+    p=new YT.Player(mount,{host:"https://www.youtube-nocookie.com",width:"100%",height:"100%",videoId:first.id,
+      playerVars:{autoplay:1,playsinline:1,rel:0,start:first.start,origin:location.origin},
+      events:{
+        onReady:()=>{ready=true;if(want!==first)p.loadVideoById({videoId:want.id,startSeconds:want.start});else p.playVideo()},
+        onStateChange:e=>{if(dead)return;if(e.data===1){if(p.isMuted())p.unMute();if(!p.getVolume())p.setVolume(100);if(onPlaying)onPlaying()}if(e.data===0&&onEnded)onEnded()},
+        onError:e=>{if(!dead&&onRefused&&[100,101,150].includes(e.data))onRefused(want.id)}}})});
+  const has=f=>ready&&p&&typeof p[f]==="function";
+  return{
+    play(id,start=0){want={id,start};if(has("loadVideoById"))p.loadVideoById({videoId:id,startSeconds:start})},
+    seek(t){if(has("seekTo"))p.seekTo(t,true)},
+    volume(v){if(has("setVolume")){p.setVolume(v);if(v&&p.isMuted())p.unMute()}},
+    duration(){return has("getDuration")?p.getDuration():0},
+    loading(){return !ready||p.getPlayerState()===3},
+    playing(){return has("getPlayerState")&&p.getPlayerState()===1},
+    destroy(){dead=true;try{if(p&&p.destroy)p.destroy()}catch(e){}host.replaceChildren()}};
+}
+function stopPlaying(){if(playing){playing.player.destroy();playing.slot.replaceChildren();playing.btn.textContent=playing.idle;playing=null}}
+function playInto(slot,btn,v,onRefused){
   if(playing&&playing.slot===slot){stopPlaying();return}
   stopPlaying();
-  const f=el("iframe","player");f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1";
-  f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;slot.append(f);
-  if(title)slot.append(el("p","vt","Playing: "+title+(length?" ("+length+")":"")+". If it won't play here, open it on YouTube."));
-  btn.textContent="■";playing={slot,btn};
+  const box=el("div","player"),idle=btn.textContent==="…"?"▶":btn.textContent;slot.replaceChildren(box);
+  slot.append(el("p","vt","Playing: "+[v.title||"video",v.length&&"("+v.length+")",v.start&&"from "+clock(v.start)].filter(Boolean).join(" ")));
+  const player=makePlayer(box,v.id,{start:v.start||0,onRefused:id=>{stopPlaying();if(onRefused)onRefused(id)}});
+  btn.textContent="■";playing={slot,btn,player,idle};
+}
+const clock=n=>(n>=3600?Math.floor(n/3600)+":"+String(Math.floor(n%3600/60)).padStart(2,"0"):Math.floor(n/60))+":"+String(Math.floor(n%60)).padStart(2,"0");
+
+// ---------------------------------------------------------------- finding a video
+const videoOf=L=>({id:L.youtube_id,title:L.youtube_title,length:L.youtube_length,start:L.youtube_start});
+const trackQuery=it=>({artist:it.artist,title:it.title,play:it.play,release:it.release,discogs:(it.links||{}).discogs||it.discogs,exclude:(it.links||{}).youtube_blocked||[]});
+async function setVideo(seedFile,it,body){
+  const j=await post("/api/video/set",{seed:seedFile,id:it.id,...body});
+  if(j.links)it.links=j.links;
+  return j;
+}
+// The saved video won't play here: record that, then save another copy if one clearly matches.
+async function replaceVideo(seedFile,it,badId){
+  await setVideo(seedFile,it,{blocked:badId});
+  const r=await post("/api/video",trackQuery(it)),best=(r.options||[])[0];
+  if(best&&best.sure)await setVideo(seedFile,it,{video:best});
+  return r;
+}
+// Choose a video by ear: suggestions, a search, or a pasted link. onPick(video) saves it.
+function videoFinder(slot,q,{intro,options,onPick}){
+  const box=el("div","finder");slot.replaceChildren(box);
+  if(intro)box.append(el("p",null,intro));
+  const rows=el("div");box.append(rows);
+  const paste=el("input","note");paste.placeholder="Or paste a YouTube link you found";
+  const s=el("a",null,"Search YouTube yourself ↗");s.target="_blank";s.rel="noopener";
+  s.href="https://www.youtube.com/results?search_query="+encodeURIComponent(q.play||q.artist+" "+q.title);
+  const foot=el("div","links");foot.append(s);box.append(paste,foot);
+  const show=vs=>{vs.forEach(v=>{
+    const row=el("div","option"),line=el("div","top"),b=el("button","play small","▶"),what=el("div","what"),use=el("button","btn","Use this one"),mine=el("div");
+    b.title="Play here";what.append(el("div",null,v.title));
+    what.append(el("div","rel",[v.channel,v.length,v.start&&"the whole record; your track is about "+clock(v.start)+" in"].filter(Boolean).join(" · ")));
+    b.onclick=()=>playInto(mine,b,v,()=>mine.replaceChildren(el("p","err","YouTube won't let this one play here.")));
+    use.onclick=()=>{stopPlaying();onPick(v)};
+    line.append(b,what,use);row.append(line,mine);rows.append(row)})};
+  const look=async()=>{const w=el("p","loading","Looking for this track…");rows.replaceChildren(w);
+    const r=await post("/api/video",q);w.remove();
+    if(r.error)rows.append(el("p","err",r.error));
+    else if(!r.options.length)rows.append(el("p","rel","I tried several searches and found no copy of this track on YouTube."));
+    else show(r.options)};
+  paste.onchange=async()=>{if(!paste.value.trim())return;const r=await post("/api/video",{url:paste.value.trim()});
+    if(r.error){foot.append(el("p","err",r.error));return}onPick(r.options[0])};
+  if(options)show(options);else look();
+  if(options){const again=el("button","btn","Search again");again.onclick=()=>{stopPlaying();look()};foot.append(again)}
+}
+
+// ---------------------------------------------------------------- one-tap reasons
+function reasons(seedFile,it){
+  const key=seedFile+"/"+it.id,w=el("div","reasons");
+  const draw=()=>{const r=ratings[key]||{},on=r.tags||[];w.replaceChildren();if(!r.rating)return;
+    [...new Set([...(REASONS[r.rating]||[]),...on])].forEach(t=>{const b=el("button","reason"+(on.includes(t)?" on":""),t);b.setAttribute("aria-pressed",on.includes(t));
+      b.onclick=async()=>{const now=(ratings[key]||{}).tags||[];await save(seedFile,it,{tags:now.includes(t)?now.filter(x=>x!==t):[...now,t]});draw()};w.append(b)})};
+  draw();w.redraw=draw;return w;
 }
 
 // ---------------------------------------------------------------- tabs
 function render(){
+  if(drop)dropCleanup();
   const tabs=$("#tabs");tabs.replaceChildren();
   const tab=(label,key,on,extra)=>{const b=el("button","tab"+(on?" on":""),label);if(extra)b.append(extra);
     b.onclick=()=>{cur=key;store.set("seed",typeof key==="number"?seeds[key].file:key);render()};tabs.append(b)};
+  tab("▶ Needle drop","__drop",cur==="__drop");
   seeds.forEach((s,i)=>tab(s.seed.name,i,i===cur));
   tab("★ Library","__library",cur==="__library");
   tab("◎ Following","__following",cur==="__following");
@@ -54,6 +145,7 @@ function render(){
   stopPlaying();
   const list=$("#list");list.replaceChildren();
   $("#hidebox").style.display=typeof cur==="number"?"":"none";
+  if(cur==="__drop")return dropTab(list);
   if(cur==="__library")return library(list);
   if(cur==="__following")return following(list);
   if(cur==="__steer")return steer(list);
@@ -75,6 +167,9 @@ function updateProgress(seed){
 }
 function library(list){
   const groups=[["love","Loved"],["like","Liked"],["knew_like","Already knew and like"]];let n=0;
+  const aside=[];seeds.forEach(s=>s.items.forEach(it=>{const k=s.file+"/"+it.id;if(crateOf(k).aside&&!(ratings[k]||{}).rating)aside.push([s,it])}));
+  if(aside.length){list.append(el("h2",null,"Set aside to hear in full ("+aside.length+")"),el("p","tierdesc","From needle drop. Rate one and it leaves this pile."));
+    aside.forEach(([s,it])=>list.append(card(s,it)))}
   for(const [v,name] of groups){
     const rows=[];seeds.forEach(s=>s.items.forEach(it=>{if((ratings[s.file+"/"+it.id]||{}).rating===v)rows.push([s,it])}));
     if(!rows.length)continue;n+=rows.length;
@@ -82,7 +177,7 @@ function library(list){
     rows.forEach(([s,it])=>{const c=card(s,it);c.classList.remove("rated");c.querySelector(".what").append(el("div","rel","From the "+s.seed.name+" list"));list.append(c)});
   }
   $("#progress").textContent=n+" saved";
-  if(!n)list.append(el("p","empty","Nothing here yet. Tracks you rate Love it, Like it or Knew it, like it are collected here."));
+  if(!n&&!aside.length)list.append(el("p","empty","Nothing here yet. Tracks you rate Love it, Like it or Knew it, like it are collected here."));
 }
 
 // ---------------------------------------------------------------- recommendation card
@@ -90,8 +185,8 @@ function card(seed,it){
   const key=seed.file+"/"+it.id,r=ratings[key]||{},L=it.links||{};
   const c=el("div","card"+(r.rating?" rated":""));
   const top=el("div","top");
-  const play=el("button","play"+(L.youtube_id?"":" none"),L.youtube_id?"▶":"?");
-  play.title=L.youtube_id?"Play here":"Look for a video";
+  const play=el("button","play");
+  const face=()=>{const y=(it.links||{}).youtube_id;play.classList.toggle("none",!y);play.textContent=y?"▶":"?";play.title=y?"Play here":"Find a video";if(swap)swap.textContent=y?"Wrong video?":"Find a video"};let swap=null;face();
   const what=el("div","what");
   const h=el("div");h.append(el("span","artist",it.artist),document.createTextNode(" — "),el("span","title",it.title));
   what.append(h);
@@ -102,23 +197,35 @@ function card(seed,it){
     if(it.evidence.length>1)ch.append(el("span","chip n",it.evidence.length+" methods agree"));
     it.evidence.forEach(e=>ch.append(el("span","chip",e)));c.append(ch)}
   const slot=el("div");c.append(slot);
-  play.onclick=async()=>{
-    if(L.youtube_id)return playInto(slot,play,L.youtube_id,L.youtube_title,L.youtube_length);
-    play.textContent="…";const v=await post("/api/video",{q:it.play||it.artist+" "+it.title});
-    if(v.error||!v.id){play.textContent="?";slot.replaceChildren(el("p","err",(v.error||"No video found.")+" Try the YouTube search link."));return}
-    playInto(slot,play,v.id,v.title,v.length)};
+  const start=()=>playInto(slot,play,videoOf(it.links),refused);
+  const find=(intro,options)=>videoFinder(slot,trackQuery(it),{intro,options,onPick:async v=>{
+    const j=await setVideo(seed.file,it,{video:v});
+    if(j.error){slot.append(el("p","err",j.error));return}
+    slot.replaceChildren();face();start()}});
+  const refused=async id=>{
+    slot.replaceChildren(el("p","loading","YouTube won't play that video here. Looking for another copy…"));face();play.disabled=true;
+    const r=await replaceVideo(seed.file,it,id);play.disabled=false;face();
+    if(it.links.youtube_id)start();
+    else find("The saved video won't play here, and I'm not sure about these. Is it one of them?",r.options&&r.options.length?r.options:null)};
+  play.onclick=()=>{
+    if((it.links||{}).youtube_id)return start();
+    if(slot.firstChild){stopPlaying();slot.replaceChildren();return}
+    const m=(it.links||{}).youtube_maybe;
+    find(m?"I couldn't be sure which video is right. Is it one of these?":"No video saved yet.",m)};
   const links=el("div","links");
   const add=(t,u)=>{if(!u)return;const a=el("a",null,t);a.href=u;a.target="_blank";a.rel="noopener";links.append(a)};
-  add("YouTube",L.youtube_id?"https://www.youtube.com/watch?v="+L.youtube_id:null);
-  add("Search YouTube","https://www.youtube.com/results?search_query="+encodeURIComponent(it.play||it.artist+" "+it.title));
+  add("YouTube",L.youtube_id?"https://www.youtube.com/watch?v="+L.youtube_id+(L.youtube_start?"&t="+L.youtube_start:""):null);
+  if(!seed.example){swap=el("button","linkish");face();
+    swap.onclick=()=>{stopPlaying();find(it.links.youtube_id?"Pick a different video:":null,null)};links.append(swap)}
   add("Bandcamp",L.bandcamp);add("Discogs",L.discogs);add(L.url_label||"Link",L.url);
   c.append(links);
   const rate=el("div","rate");
   RATES.forEach(([v,t])=>{const b=el("button",r.rating===v?"on":"",t);b.dataset.r=v;
     b.onclick=async()=>{const nv=(ratings[key]||{}).rating===v?"":v;await save(seed.file,it,{rating:nv});
-      [...rate.children].forEach(x=>x.classList.toggle("on",x.dataset.r===nv));
+      [...rate.children].forEach(x=>x.classList.toggle("on",x.dataset.r===nv));why.redraw();
       if(typeof cur==="number")updateProgress(seed)};rate.append(b)});
-  c.append(rate);
+  const why=reasons(seed.file,it);
+  c.append(rate,why);
   const note=el("input","note");note.placeholder="Optional note: what you liked or didn't";note.value=r.note||"";
   note.onchange=()=>save(seed.file,it,{note:note.value});c.append(note);
   const acts=el("div","actions");
@@ -265,11 +372,14 @@ function findRow(x,kind){
     k.append(el("span","chip known",(x.known.other_version?"Another version is on your ":"On your ")+x.known.list+" list"+(x.known.rating?": "+RATE_NAME[x.known.rating]:"")));what.append(k)}
   top.append(play,what);row.append(top);
   const slot=el("div");row.append(slot);
+  const startX=()=>playInto(slot,play,{id:x.youtube_id,title:x.video_title,length:x.video_length,start:x.video_start},id=>{
+    x.youtube_id=null;(x.blocked=x.blocked||[]).push(id);play.classList.add("none");play.textContent="?";findX("YouTube won't play that video here. Is it one of these?")});
+  const findX=intro=>videoFinder(slot,{artist:x.artist,title:x.title,release:x.release,discogs:x.discogs,exclude:x.blocked||[]},{intro,onPick:v=>{
+    x.youtube_id=v.id;x.video_title=v.title;x.video_length=v.length;x.video_start=v.start;play.classList.remove("none");play.textContent="▶";startX()}});
   play.onclick=async()=>{
-    if(x.youtube_id)return playInto(slot,play,x.youtube_id,x.video_title);
-    play.textContent="…";const r=await post("/api/video",{q:x.play||x.artist+" "+x.title});
-    if(r.error||!r.id){play.textContent="?";slot.replaceChildren(el("p","err",r.error||"No video found."));return}
-    x.youtube_id=r.id;x.video_title=r.title;playInto(slot,play,r.id,r.title,r.length)};
+    if(x.youtube_id)return startX();
+    if(slot.firstChild){stopPlaying();slot.replaceChildren();return}
+    findX()};
   // rating
   const rate=el("div","rate compact");let rid=x._rid;
   const mine=()=>rid?((ratings[EXPLORED+"/"+rid]||{}).rating||""):"";

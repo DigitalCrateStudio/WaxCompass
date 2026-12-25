@@ -20,12 +20,13 @@ import sys
 from collections import Counter, defaultdict
 from datetime import datetime
 
-from _common import EXAMPLES, FOLLOWS, RATINGS, RECS, REQUESTS, STEERING, out
+from _common import CRATE, EXAMPLES, FOLLOWS, RATINGS, RECS, REQUESTS, STEERING, out
 
 RATING_VALUES = ("love", "like", "close", "no", "knew_like", "knew_no")
 POSITIVE = {"love", "like", "knew_like"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
-LINK_KEYS = {"youtube_id", "youtube_title", "youtube_length", "youtube_skip", "bandcamp", "discogs", "url", "url_label"}
+LINK_KEYS = {"youtube_id", "youtube_title", "youtube_length", "youtube_skip", "youtube_maybe",
+             "youtube_start", "youtube_blocked", "bandcamp", "discogs", "url", "url_label"}
 
 
 def validate(d):
@@ -96,6 +97,8 @@ def summarise(lists, ratings, seed=None):
     by_method = defaultdict(Counter)
     by_tier = defaultdict(Counter)
     by_agreement = defaultdict(Counter)
+    by_reason = defaultdict(Counter)
+    by_listening = defaultdict(Counter)
     shown = Counter()
     rated = []
     for f, d in lists:
@@ -106,16 +109,19 @@ def summarise(lists, ratings, seed=None):
             for m in ev:
                 shown[m] += 1
             r = ratings.get(f"{f.stem}/{it['id']}")
-            if not r or not (r.get("rating") or r.get("note")):
+            if not r or not (r.get("rating") or r.get("note") or r.get("tags")):
                 continue
             val = r.get("rating") or "note_only"
             for m in ev:
                 by_method[m][val] += 1
             by_tier[f"{f.stem}:{it['tier']}"][val] += 1
             by_agreement["1 method" if len(ev) <= 1 else "2+ methods"][val] += 1
+            by_listening["names hidden" if r.get("blind") else "names shown"][val] += 1
+            for t in r.get("tags") or []:
+                by_reason[t][val] += 1
             rated.append({"seed": f.stem, "id": it["id"], "artist": it["artist"], "title": it["title"],
                           "tier": it["tier"], "evidence": ev, "rating": r.get("rating", ""),
-                          "note": r.get("note", ""), "updated": r.get("updated", "")})
+                          "note": r.get("note", ""), "reasons": r.get("tags") or [], "updated": r.get("updated", "")})
 
     def table(src):
         rows = {}
@@ -131,7 +137,20 @@ def summarise(lists, ratings, seed=None):
     for m, row in methods.items():
         row["shown"] = shown[m]
     return {"total_rated": len(rated), "by_method": methods, "by_agreement": table(by_agreement),
-            "by_tier": table(by_tier), "rated_items": sorted(rated, key=lambda x: x["updated"])}
+            "by_tier": table(by_tier), "by_reason": {t: dict(c) for t, c in by_reason.items()},
+            "by_listening": table(by_listening), "rated_items": sorted(rated, key=lambda x: x["updated"])}
+
+
+def crate_summary(lists, ratings, crate, seed=None):
+    """Needle drop picks still unrated: set aside to hear in full, or heard and passed over."""
+    aside, passed = [], []
+    for f, d in lists:
+        for it in d["items"]:
+            k = f"{f.stem}/{it['id']}"
+            if (seed and f.stem != seed) or k not in crate or (ratings.get(k) or {}).get("rating"):
+                continue
+            (aside if crate[k].get("aside") else passed).append(f"{it['artist']} - {it['title']} [{k}]")
+    return {"set_aside": aside, "heard_and_passed": passed}
 
 
 def library(lists, ratings):
@@ -228,7 +247,9 @@ def main():
     elif a.cmd == "library":
         print(library(load_lists(), ratings))
     else:
-        out(summarise(load_lists(), ratings, a.seed))
+        lists = load_lists()
+        out({**summarise(lists, ratings, a.seed),
+             "needle_drop": crate_summary(lists, ratings, read_json(CRATE, {}), a.seed)})
 
 
 if __name__ == "__main__":

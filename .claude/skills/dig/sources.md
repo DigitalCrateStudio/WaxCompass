@@ -74,9 +74,10 @@ python3 scripts/explore.py newest LABEL_NAME|ID       # a label's newest records
 
 ```
 python3 scripts/resolve_youtube.py [SEED ...] [--force] [--only ID ...] [--clear ID ...]
+python3 scripts/resolve_youtube.py [SEED ...] --gaps
 ```
 
-Takes the first search result for each item's `play` query. Read every printed title and length afterwards. Typical wrong matches: a different track by the same artist, a one-minute label trailer, a live version, a full-album upload when a track was wanted (acceptable for album picks), another volume of a compilation. Fix by making `play` more specific and rerunning with `--only ID`, or remove a bad match with `--clear ID` so the item falls back to its search link. Prefer a video from the Discogs release when `verify` returned one: set `links.youtube_id` directly.
+Tries the videos on the item's Discogs release, then several searches, and scores each result on title, artist, named version and track length. A confident match is saved; otherwise up to six likely ones go in `links.youtube_maybe`, and the page asks the user to choose by ear. `--gaps` also retries skipped items and replaces deleted videos. It cannot see region or label blocks (oEmbed passes them); the page catches those on playback and records them in `links.youtube_blocked`. Don't fetch `youtube.com/watch` pages in bulk: about 280 quick requests got this rate-limited. Read every printed title and length afterwards. Typical wrong matches: a different track by the same artist, a one-minute label trailer, a live version, a full-album upload when a track was wanted (acceptable for album picks), another volume of a compilation. Fix by making `play` more specific and rerunning with `--only ID`, or remove a bad match with `--clear ID` so the item falls back to its search link. Prefer a video from the Discogs release when `verify` returned one: set `links.youtube_id` directly.
 
 ## Web search and page fetches
 

@@ -63,12 +63,20 @@ Standard and deep run several research agents at once and use a lot of tokens. S
 python3 app/server.py
 ```
 
-This opens the listening page at http://127.0.0.1:8791. Before you have any lists of your own it shows two bundled examples.
+This opens the listening page at http://localhost:8791. Before you have any lists of your own it shows two bundled examples.
 
 - Each seed has a tab; picks are grouped from closest matches to long shots.
 - Each pick has a play button, links to YouTube, Bandcamp or Discogs, one sentence on why it was chosen, and tags for the methods that found it.
 - Rate each pick: **Love it**, **Like it**, **Close, not quite**, **Not for me**, **Knew it, like it**, or **Knew it, not for me**, with an optional note. Ratings save as you click.
+- Once you've rated a pick, tap a reason if one fits ("great atmosphere", "a bit plain", "too jazzy"). Claude learns more from a reason than from the rating alone.
+- If a pick has no video, or YouTube won't let its video play on the page, the page looks for another copy. When it isn't sure, it shows you the likely ones to choose from by ear, or you can paste a link. **Wrong video?** does the same for any pick.
 - The **Library** tab collects everything you loved or liked. `python3 scripts/recs.py library` prints the same list as text.
+
+### Needle drop
+
+The **Needle drop** tab flips through your unheard picks like a crate in a shop: a stretch from the middle of each record, then on to the next. Choose a list, how long to play each one, and whether to hide the names until you rate, so that you judge only the sound.
+
+Keys: `1` to `6` rate, `→` next, `←` back, `space` keep playing, `S` set aside. Records you set aside wait at the top of the **Library** tab until you rate them. Moving on without rating isn't counted as a miss.
 
 ### Exploring around a pick
 
@@ -112,6 +120,7 @@ data/
   recs/<seed>.json        your recommendation lists
   recs/explore.json       finds you rated while exploring
   feedback/ratings.json   your ratings and notes
+  feedback/crate.json     what you heard or set aside in needle drop
   feedback/requests.json  your dig-from-here queue
   steering.json           your steering settings
   follows.json            the shows and labels you follow
@@ -155,8 +164,9 @@ Each is a small standalone script that prints JSON, so you can use them without 
 ## Limits and manners
 
 - The sources are other people's websites. The tools cache what they fetch, wait between requests and cap how much they read. Please keep it that way.
+- Open the page at `localhost`, not `127.0.0.1` (the server redirects you): YouTube refuses to play many videos on a page whose address is a bare IP.
 - Sites change. If a source stops working, the other methods still run; open an issue.
-- Video matching takes the first search result, and roughly one in eight is the wrong track or version. Claude checks the titles, but some slip through; the YouTube link beside each player lets you find the right one.
+- Not every record is on YouTube, and YouTube blocks some videos from playing on other pages, depending on the country. The page only finds that out when it plays one. Needle drop skips uploads of a whole record unless it knows where your track starts.
 - Fan-collection counts lean toward recent releases, because a public Bandcamp fan page shows only recent purchases.
 - Coverage is uneven. Tracklist data is richest for electronic, jazz, soul and global music; a mainstream pop seed will get less from that method.
 - Recommendations are leads, not guarantees. The rating loop exists because the first round is never the best one.

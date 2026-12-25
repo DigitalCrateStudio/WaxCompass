@@ -67,9 +67,13 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(e.exception.code, 403)
 
     def test_serves_page_assets(self):
-        for path in ("/", "/app.js", "/app.css"):
+        for path in ("/", "/app.js", "/drop.js", "/app.css"):
             with urllib.request.urlopen(BASE + path, timeout=5) as r:
                 self.assertEqual(r.status, 200, path)
+
+    def test_page_moves_to_localhost_where_youtube_plays(self):
+        with urllib.request.urlopen(BASE + "/", timeout=5) as r:
+            self.assertEqual(r.geturl(), f"http://localhost:{PORT}/")
 
     def test_rating_an_explored_find_adds_it_to_the_explore_list(self):
         find = {"artist": "Ronin", "title": "Distant Bar", "release": "Distant Bar", "year": 2000,
@@ -125,6 +129,44 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(call("/api/state")["steering"]["more_of"], "dreamy mixes")
         with self.assertRaises(urllib.error.HTTPError):
             call("/api/steering", {"steering": {"max_have": "lots"}})
+
+    def test_reasons_are_saved_with_a_rating(self):
+        r = call("/api/rate", {"seed": "s", "id": "two", "rating": "close", "tags": ["a bit plain"], "blind": True})
+        self.assertEqual((r["ratings"]["s/two"]["tags"], r["ratings"]["s/two"]["blind"]), (["a bit plain"], True))
+        r = call("/api/rate", {"seed": "s", "id": "two", "tags": []})
+        self.assertNotIn("tags", r["ratings"]["s/two"])
+        with self.assertRaises(urllib.error.HTTPError):
+            call("/api/rate", {"seed": "s", "id": "two", "tags": "plain"})
+
+    def test_crate(self):
+        call("/api/crate", {"key": "s/one", "action": "heard"})
+        c = call("/api/crate", {"key": "s/one", "action": "aside"})
+        self.assertEqual(set(c["s/one"]), {"heard", "aside"})
+        call("/api/crate", {"key": "s/one", "action": "unaside"})
+        self.assertEqual(set(call("/api/state")["crate"]["s/one"]), {"heard"})
+        with self.assertRaises(urllib.error.HTTPError):
+            call("/api/crate", {"key": "s/one", "action": "burn"})
+
+    def test_choosing_and_refusing_a_video(self):
+        path = self.home / "recs" / "mine.json"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps({"seed": {"name": "Mine"}, "tiers": [{"id": "a", "name": "A"}], "items": [
+            {"id": "one", "tier": "a", "artist": "X", "title": "Y", "why": "z", "evidence": ["Curators"],
+             "links": {"youtube_id": "AAAAAAAAAAA", "youtube_title": "old", "discogs": "https://www.discogs.com/release/1"}}]}))
+        self.addCleanup(path.unlink)
+        links = call("/api/video/set", {"seed": "mine", "id": "one", "blocked": "AAAAAAAAAAA"})["links"]
+        self.assertNotIn("youtube_id", links)
+        self.assertEqual(links["youtube_blocked"], ["AAAAAAAAAAA"])
+        pick = {"id": "BBBBBBBBBBB", "title": "Y", "start": 95}
+        links = call("/api/video/set", {"seed": "mine", "id": "one", "video": pick})["links"]
+        self.assertEqual((links["youtube_id"], links["youtube_start"]), ("BBBBBBBBBBB", 95))
+        self.assertIn("discogs", links)
+        self.assertEqual(json.loads(path.read_text())["items"][0]["links"], links)
+        self.assertIn("error", call("/api/video", {"url": "https://example.com/nope"}))
+        for bad in ({"seed": "../feedback/ratings", "id": "one"}, {"seed": "mine", "id": "none"},
+                    {"seed": "mine", "id": "one", "video": {"id": "<script>"}}):
+            with self.assertRaises(urllib.error.HTTPError):
+                call("/api/video/set", bad)
 
 
 if __name__ == "__main__":

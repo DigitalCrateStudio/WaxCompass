@@ -75,7 +75,7 @@ Before the user sees anything, check that each pick exists as stated: `python3 s
 1. Write `data/recs/<seed-slug>.json` following `schema.md`. If the file already exists, add to it and keep existing ids so ratings stay attached.
 2. `python3 scripts/recs.py validate`
 3. `python3 scripts/resolve_youtube.py <seed-slug>`, then read the printed titles and fix wrong matches (see `sources.md`).
-4. Start the listening page in the background, `python3 app/server.py`, and tell the user it is at http://127.0.0.1:8791.
+4. Start the listening page in the background, `python3 app/server.py`, and tell the user it is at http://localhost:8791.
 
 ## 6. Report
 

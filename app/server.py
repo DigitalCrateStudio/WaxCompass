@@ -7,10 +7,14 @@ Serves the page in app/, reads every recommendation list in data/recs/*.json and
 saves what you do on the page into data/, where Claude reads it in a later session:
 
   data/feedback/ratings.json    ratings and notes
+  data/feedback/crate.json      picks heard or set aside in needle drop
   data/feedback/requests.json   "dig from here" requests for the next research round
   data/steering.json            settings the next round obeys
   data/follows.json             radio shows and labels you follow
   data/recs/explore.json        finds you rated while exploring
+
+It also writes to the recommendation lists themselves in one case: when you choose
+a video for a pick, or a saved video turns out not to play on the page.
 
 The Explore panel and the Following tab look things up live (Discogs, NTS,
 MixesDB, YouTube search) through scripts/explore.py. If you have no lists yet,
@@ -30,13 +34,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from _common import EXAMPLES, EXPLORED, FOLLOWS, RATINGS, RECS, REQUESTS, ROOT, STEERING  # noqa: E402
+from _common import CRATE, EXAMPLES, EXPLORED, FOLLOWS, RATINGS, RECS, REQUESTS, ROOT, STEERING  # noqa: E402
 from tracklists import key as track_key  # noqa: E402
 
 LOCK = threading.Lock()
 VALID = {"", "love", "like", "close", "no", "knew_like", "knew_no"}
 STATIC = {"/": ("index.html", "text/html"), "/index.html": ("index.html", "text/html"),
-          "/app.js": ("app.js", "text/javascript"), "/app.css": ("app.css", "text/css")}
+          "/app.js": ("app.js", "text/javascript"), "/drop.js": ("drop.js", "text/javascript"),
+          "/app.css": ("app.css", "text/css")}
 REQUEST_TYPES = {"more", "label", "host", "artist", "less", "seed"}
 STEERING_KEYS = {"max_have": int, "year_from": int, "year_to": int, "beats": str, "modern": str,
                  "round_size": int, "more_of": str, "less_of": str, "filter_explore": bool}
@@ -105,6 +110,7 @@ def discogs_ready():
 
 def load_state():
     return {
+        "crate": read_json(CRATE, {}),
         "requests": read_json(REQUESTS, []),
         "follows": read_json(FOLLOWS, {"hosts": [], "labels": []}),
         "steering": read_json(STEERING, {}),
@@ -187,6 +193,8 @@ def add_explored(item):
         links["youtube_id"] = item["youtube_id"]
         if item.get("video_title"):
             links["youtube_title"] = str(item["video_title"])[:200]
+        if str(item.get("video_start") or "").isdigit():
+            links["youtube_start"] = int(item["video_start"])
     if re.fullmatch(r"https://[\w./%\-?=&#~+:]+", str(item.get("set_url") or "")):
         links["url"], links["url_label"] = item["set_url"], "Set"
     why = str(item.get("context") or "")[:300]
@@ -213,11 +221,17 @@ def handle_rate(b):
     key = f'{b["seed"]}/{b["id"]}'
     r = load_ratings()
     entry = r.get(key, {})
-    for f in ("rating", "note", "artist", "title", "tier", "evidence"):
+    if "tags" in b and not (isinstance(b["tags"], list) and len(b["tags"]) <= 20
+                            and all(isinstance(t, str) and len(t) <= 60 for t in b["tags"])):
+        raise ValueError("tags must be a short list of words")
+    for f in ("rating", "note", "tags", "blind", "artist", "title", "tier", "evidence"):
         if f in b:
             entry[f] = b[f]
+    for f in ("tags", "blind"):
+        if not entry.get(f):
+            entry.pop(f, None)
     entry["updated"] = datetime.now().isoformat(timespec="seconds")
-    if not entry.get("rating") and not entry.get("note"):
+    if not entry.get("rating") and not entry.get("note") and not entry.get("tags"):
         r.pop(key, None)
     else:
         r[key] = entry
@@ -300,22 +314,85 @@ def handle_explore(b):
 
 
 def handle_video(b):
+    """Look for videos of one track. With "url", describe that one pasted YouTube link instead."""
     import resolve_youtube
-    q = str(b.get("q") or "")[:200]
-    if not q:
-        raise ValueError("empty query")
+    if b.get("url"):
+        m = re.search(r"(?:youtu\.be/|[?&]v=|/embed/|/shorts/|/live/)([\w-]{11})(?![\w-])", str(b["url"]))
+        if not m:
+            return {"error": "That doesn't look like a link to a YouTube video."}
+        start = re.search(r"[?&]t=(\d+)", str(b["url"]))
+        v = {"id": m.group(1), "title": resolve_youtube.title_of(m.group(1)) or "The link you pasted"}
+        if start:
+            v["start"] = int(start.group(1))
+        return {"options": [v]}
+    artist, title = str(b.get("artist") or "")[:200], str(b.get("title") or "")[:300]
+    if not artist and not title:
+        raise ValueError("needs an artist or title")
+    exclude = {str(x) for x in b.get("exclude") or []}
     try:
-        r = resolve_youtube.search(q)
+        rows = resolve_youtube.candidates(artist, title, b.get("play"), b.get("release"), b.get("discogs"), exclude)
     except Exception as e:  # noqa: BLE001
         return {"error": f"YouTube search failed: {e}"}
-    if not r:
-        return {"error": "No video found."}
-    vid, title, length = (list(r) + [None, None, None])[:3]
-    return {"id": vid, "title": title, "length": length}
+    return {"options": [dict(resolve_youtube.brief(v), sure=v["sure"]) for v in rows[:resolve_youtube.MAX_MAYBE]]}
+
+
+def handle_set_video(b):
+    """Save the video chosen for a pick, or note that its saved video won't play on the page."""
+    path = RECS / f'{b.get("seed")}.json'
+    if not re.fullmatch(r"[\w-]+", str(b.get("seed") or "")) or not path.exists():
+        raise ValueError("no such list")
+    d = json.loads(path.read_text(encoding="utf-8"))
+    it = next((x for x in d["items"] if x["id"] == b.get("id")), None)
+    if not it:
+        raise ValueError("no such pick")
+    links = it.setdefault("links", {})
+    bad = b.get("blocked")
+    v = b.get("video")
+    for x in (bad, v and v.get("id")):
+        if x and not re.fullmatch(r"[\w-]{11}", str(x)):
+            raise ValueError("bad video id")
+    if bad:
+        links["youtube_blocked"] = sorted({*links.get("youtube_blocked", []), bad})
+        if links.get("youtube_id") == bad:
+            for k in ("youtube_id", "youtube_title", "youtube_length", "youtube_start"):
+                links.pop(k, None)
+            links["youtube_skip"] = True
+    if v:
+        for k in ("youtube_id", "youtube_title", "youtube_length", "youtube_start", "youtube_maybe", "youtube_skip"):
+            links.pop(k, None)
+        links["youtube_id"] = v["id"]
+        if v.get("title"):
+            links["youtube_title"] = str(v["title"])[:200]
+        if re.fullmatch(r"\d+(:\d\d){1,2}", str(v.get("length") or "")):
+            links["youtube_length"] = v["length"]
+        if v.get("start"):
+            links["youtube_start"] = int(v["start"])
+    write_json(path, d)
+    return {"links": links}
+
+
+def handle_crate(b):
+    """Needle drop: remember what was heard, and what was set aside to hear in full."""
+    c = read_json(CRATE, {})
+    k = str(b["key"])[:300]
+    e = c.get(k, {})
+    now = datetime.now().isoformat(timespec="seconds")
+    if b.get("action") == "heard":
+        e["heard"] = now
+    elif b.get("action") == "aside":
+        e["aside"] = now
+    elif b.get("action") == "unaside":
+        e.pop("aside", None)
+    else:
+        raise ValueError("unknown action")
+    c[k] = e
+    write_json(CRATE, {k: v for k, v in c.items() if v})
+    return c
 
 
 POST_ROUTES = {"/api/rate": handle_rate, "/api/requests": handle_requests, "/api/follows": handle_follows,
-               "/api/steering": handle_steering, "/api/explore": handle_explore, "/api/video": handle_video}
+               "/api/steering": handle_steering, "/api/explore": handle_explore, "/api/video": handle_video,
+               "/api/video/set": handle_set_video, "/api/crate": handle_crate}
 # Lookups only read the network (and can take a while), so they run outside the write lock.
 UNLOCKED = {"/api/explore", "/api/video"}
 
@@ -332,7 +409,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
-        if path in STATIC:
+        host = self.headers.get("Host") or ""
+        if path in ("/", "/index.html") and host.startswith("127.0.0.1"):
+            # YouTube refuses to play many videos on a page whose address is a bare IP.
+            self.send_response(302)
+            self.send_header("Location", "http://" + host.replace("127.0.0.1", "localhost", 1) + "/")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+        elif path in STATIC:
             name, ctype = STATIC[path]
             self._send(200, (ROOT / "app" / name).read_bytes(), ctype)
         elif path == "/api/recs":
@@ -381,7 +465,7 @@ def main():
         srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
     except OSError as e:
         sys.exit(f"Could not start on port {a.port} ({e}). Try --port with another number.")
-    url = f"http://127.0.0.1:{a.port}"
+    url = f"http://localhost:{a.port}"  # not 127.0.0.1: see do_GET
     print(f"Listening page: {url}  (Ctrl+C to stop)", flush=True)
     if not a.no_open:
         threading.Timer(0.5, lambda: webbrowser.open(url)).start()

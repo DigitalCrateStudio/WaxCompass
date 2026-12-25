@@ -23,6 +23,7 @@ RECS = DATA / "recs"
 FEEDBACK = DATA / "feedback"
 RATINGS = FEEDBACK / "ratings.json"
 REQUESTS = FEEDBACK / "requests.json"   # the dig-from-here queue
+CRATE = FEEDBACK / "crate.json"         # picks heard or set aside in needle drop
 STEERING = DATA / "steering.json"       # settings the next research round obeys
 FOLLOWS = DATA / "follows.json"         # radio shows and labels to keep an eye on
 EXPLORED = RECS / "explore.json"        # finds rated in the Explore panel

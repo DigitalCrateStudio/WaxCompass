@@ -82,3 +82,31 @@ h3{font:600 15px/1.3 Georgia,serif;margin:18px 0 6px}
 .field label{font-size:13px;color:var(--mute)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:520px){.row2{grid-template-columns:1fr}}
+/* Finding a video */
+.linkish{border:0;background:none;color:var(--accent);cursor:pointer;padding:0;font:inherit;text-decoration:underline}
+.finder{margin:10px 0;padding:10px;border:1px dashed var(--line);border-radius:8px;font-size:14px}
+.finder p{margin:0 0 6px}
+.option{border-top:1px solid var(--line);padding:8px 0}
+.option .top{align-items:center;gap:10px}
+.option .btn{flex:none}
+.player iframe{display:block;width:100%;height:100%;border:0;border-radius:8px}
+.play:disabled{opacity:.5}
+/* One-tap reasons */
+.reasons{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.reasons:empty{display:none}
+.reason{border:0;background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 11px;font-size:12px;cursor:pointer}
+.reason.on{background:var(--ink);color:var(--bg)}
+/* Needle drop */
+.drop-setup select{display:block}
+.btn.big{padding:12px 22px;font-size:16px}
+.keys{margin-top:18px}
+.drop{outline:none;margin-top:12px}
+.drop-head{color:var(--mute);font-size:13px;margin-bottom:8px}
+.drop-stage{position:relative;aspect-ratio:16/9;max-height:46vh;width:100%;background:#000;border-radius:10px;overflow:hidden}
+.drop-video{position:absolute;inset:0}
+.drop-video iframe{width:100%;height:100%;border:0}
+.drop-cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--bg);font:600 22px Georgia,serif}
+.drop-bar{height:4px;background:var(--line);border-radius:2px;margin:8px 0 12px;overflow:hidden}
+.drop-bar div{height:100%;background:var(--accent);width:100%}
+.drop-name{min-height:26px}
+.drop-msg:empty{display:none}
