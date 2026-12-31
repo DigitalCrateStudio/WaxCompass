@@ -89,6 +89,14 @@ Every pick has an **Explore around this** button. It opens a side panel that loo
 
 Each find can be played (a video is looked up if Discogs doesn't list one) and rated. Anything you rate is saved to an **Explored** tab, so Claude can learn from where you wander. **Explore from here** moves the panel to that find, and a trail at the top takes you back. The Artist, Label and Same record views need a Discogs token.
 
+### Exploring a MixMaster list
+
+With WaxCompass running on port 8791, choose **Explore in WaxCompass** in MixMaster. Select up to four tracks, check the versions, then choose **Find tracks for this set**. The two optional preferences give extra weight to descriptions and Discogs release styles. They do not measure the audio.
+
+WaxCompass checks exact versions in DJ sets, then compares earlier research, labels, and release styles. Results separate tracks connected to multiple picks, additional leads from one pick and uncorroborated DJ neighbours. Open **What turned up for each track** to see where coverage was thin. The catalog includes releases cached by earlier research. A connected Discogs account can help identify missing seed releases. More data from prior digs gives the search more to draw on. This search does not run a new Claude research round.
+
+Use **+ Add to list** to save a find directly to the original set. Keep the MixMaster tab open. Reloading the discovery tab restores the search when session storage is available. Rerun a search to use new ratings or change the preferences.
+
 ### Following shows and labels
 
 The **Following** tab lists radio shows and labels you follow. **Latest episodes** shows a show's newest tracklists; **Newest** and **Most wanted** show a label's records. Follow more from the Explore panel: the DJ sets view has a Follow button for each show, and the Label view has one for the label. Only NTS shows can be followed for now.

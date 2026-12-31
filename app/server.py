@@ -221,6 +221,10 @@ def handle_rate(b):
     key = f'{b["seed"]}/{b["id"]}'
     r = load_ratings()
     entry = r.get(key, {})
+    if "rating" in b and b["rating"] != entry.get("rating"):
+        entry["rated_at"] = datetime.now().isoformat(timespec="microseconds")
+    elif entry.get("updated"):
+        entry.setdefault("rated_at", entry["updated"])
     if "tags" in b and not (isinstance(b["tags"], list) and len(b["tags"]) <= 20
                             and all(isinstance(t, str) and len(t) <= 60 for t in b["tags"])):
         raise ValueError("tags must be a short list of words")
@@ -390,11 +394,16 @@ def handle_crate(b):
     return c
 
 
-POST_ROUTES = {"/api/rate": handle_rate, "/api/requests": handle_requests, "/api/follows": handle_follows,
+def handle_mix(b):
+    import set_search
+    return set_search.search(b.get("picks"), load_recs(), load_ratings(), focus=b.get("focus"))
+
+
+POST_ROUTES = {"/api/mix": handle_mix, "/api/rate": handle_rate, "/api/requests": handle_requests, "/api/follows": handle_follows,
                "/api/steering": handle_steering, "/api/explore": handle_explore, "/api/video": handle_video,
                "/api/video/set": handle_set_video, "/api/crate": handle_crate}
 # Lookups only read the network (and can take a while), so they run outside the write lock.
-UNLOCKED = {"/api/explore", "/api/video"}
+UNLOCKED = {"/api/mix", "/api/explore", "/api/video"}
 
 
 class Handler(BaseHTTPRequestHandler):

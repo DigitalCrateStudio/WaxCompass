@@ -46,6 +46,9 @@ TITLE_SPLIT = re.compile(r"\s*(?:\s/\s|~|\baka\b|\s-\s|[()\[\]\"“”«»])\s*"
 
 def title_variants(title):
     """Comparable parts of a played title, each also without a leading track number."""
+    # A slash can be part of a single title as well as a medley separator.
+    if title:
+        yield key(title)
     for part in TITLE_SPLIT.split(title or ""):
         k = key(part)
         if k:
@@ -55,6 +58,23 @@ def title_variants(title):
 
 def title_matches(title, seed_title):
     return key(re.sub(r"[(\[].*?[)\]]", " ", seed_title)) in set(title_variants(title))
+
+
+def version_key(title):
+    """Keep named mixes and movements while tolerating credit punctuation and spacing."""
+    text = re.sub(r"\s*[-(\[]?\s*original mix[)\]]?\s*$", "", title or "", flags=re.I)
+    return re.sub(r"\s+", "", key(text.replace("–", "-").replace("—", "-")))
+
+
+def version_matches(played, requested):
+    expected = version_key(requested)
+    if not expected:
+        return False
+    if version_key(played) == expected:
+        return True
+    # A record label may follow the version in a MixesDB credit.
+    bare = re.sub(r"\s*\[[^\]]+\]\s*$", "", played or "")
+    return version_key(bare) == expected and not re.search(r"mix|phase|dub|version", (played or "")[len(bare):], re.I)
 
 
 class Seed:

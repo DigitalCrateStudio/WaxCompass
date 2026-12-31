@@ -54,6 +54,9 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(saved["s/one"]["rating"], "love")
         self.assertEqual(saved["s/one"]["note"], "great")
         self.assertIn("updated", saved["s/one"])
+        changed = saved["s/one"]["rated_at"]
+        after = call("/api/rate", {"seed":"s", "id":"one", "note":"Edited"})
+        self.assertEqual(after["ratings"]["s/one"]["rated_at"], changed)
         # Clearing both the rating and the note removes the entry.
         after = call("/api/rate", {"seed": "s", "id": "one", "rating": "", "note": ""})
         self.assertNotIn("s/one", after["ratings"])

@@ -27,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import discogs  # noqa: E402
 from _common import fetch_json, log, out  # noqa: E402
-from tracklists import Seed, key  # noqa: E402
+from tracklists import Seed, key, version_matches  # noqa: E402
 
 NTS = "https://www.nts.live/api/v2"
 RELEASE_URL = re.compile(r"discogs\.com/(?:[a-z]{2}/)?(release|master)/(\d+)")
@@ -316,7 +316,7 @@ def newest(name):
                 links=[{"label": "Discogs", "url": lab.get("uri")}])
 
 
-def sets(artist_name, title):
+def sets(artist_name, title, exact=False):
     import mixesdb
     import nts
     seed = Seed(artist_name, track=base_title(title))
@@ -328,12 +328,23 @@ def sets(artist_name, title):
     titles = mixesdb.search_pages(seed, MAX_SETS, notes) or []
     got, _ = mixesdb.fetch_tracklists(titles, notes)
     lists += got
-    finds, hosts = [], {}
+    finds, hosts, matched = [], {}, set()
+    broadcasts = set()
     for tl in lists:
         tracks = tl["tracks"]
         for i, t in enumerate(tracks):
             if not seed.matches(t["artist"], t["title"]):
                 continue
+            if exact and not version_matches(t["title"], title):
+                continue
+            if exact and tl.get("date"):
+                # Different sites can describe the same broadcast with different host names.
+                window = tuple(key(n["title"]) for n in tracks[max(0, i-2):i+3])
+                signature = (tl["date"], window)
+                if len(window) >= 4 and signature in broadcasts:
+                    break
+                broadcasts.add(signature)
+            matched.add(tl["url"])
             hosts.setdefault(tl["host"], tl.get("host_url"))
             for j in range(max(0, i - SET_WINDOW), min(len(tracks), i + SET_WINDOW + 1)):
                 n = tracks[j]
@@ -360,9 +371,12 @@ def sets(artist_name, title):
         merged.append(f)
     merged.sort(key=lambda f: -f["sets"])
     host_list = [{"name": h, "url": u, "nts": nts_slug(u)} for h, u in hosts.items()]
-    sub = f"{len(lists)} sets on NTS and MixesDB played it" if lists else "No NTS or MixesDB set lists this track"
-    return view(f"DJ sets: {artist_name} – {base_title(title)}", merged, subtitle=sub,
+    sub = f"{len(matched)} matching sets on NTS and MixesDB" if matched else "No matching sets found"
+    result = view(f"DJ sets: {artist_name} – {title}", merged, subtitle=sub,
                 notes=[n for n in notes if not n.startswith("seed not found")][:5], groups=host_list)
+    result["matches"] = len(matched)
+    result["incomplete"] = any("failed" in n or "skipped" in n for n in notes)
+    return result
 
 
 def nts_slug(url):
