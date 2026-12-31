@@ -32,7 +32,7 @@ A DJ who plays your seed is the closest thing to a friend with your taste, so Wa
 ## Getting started
 
 ```bash
-git clone https://github.com/<owner>/waxcompass.git
+git clone https://github.com/DigitalCrateStudio/WaxCompass.git waxcompass
 cd waxcompass
 claude
 ```
